@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Kumpulan Do'a &amp; Dzikir dari Al-Qur'an dan Hadis</title>
+<meta name="description" content="Kumpulan do'a dan dzikir dari Al-Qur'an dan Hadits, lengkap dengan lafal Arab, transliterasi, terjemahan, dan rujukan." />
+
+<meta name="theme-color" content="#0E4B3A" />
+<link rel="manifest" href="manifest.json" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+    "lucide-react": "https://esm.sh/lucide-react@0.383.0?external=react"
+  }
+}
+</script>
+
+<style>
+  html, body, #root { height: 100%; margin: 0; padding: 0; background: #F6EFE0; }
+  #boot-error {
+    display: none; font-family: monospace; font-size: 13px; padding: 20px;
+    color: #7a1f1f; background: #fdecec; white-space: pre-wrap; line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="boot-error"></div>
+
+<script>
+  function showBootError(msg) {
+    var el = document.getElementById("boot-error");
+    if (el) {
+      el.style.display = "block";
+      el.textContent = "Gagal memuat aplikasi:\n\n" + msg + "\n\nCoba refresh halaman. Kalau masih muncul, screenshot pesan ini.";
+    }
+    console.error("[boot-error]", msg);
+  }
+  window.addEventListener("error", function (e) {
+    var detail = (e.error && e.error.stack) ? e.error.stack : (e.message || "Unknown error");
+    if (e.filename) detail += "\n(" + e.filename + ":" + e.lineno + ":" + e.colno + ")";
+    showBootError(detail);
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    var r = e.reason;
+    showBootError(r && r.stack ? r.stack : String(r));
+  });
+</script>
+
+<!-- App source kept as inert text; Babel compiles it manually below with explicit options -->
+<script type="text/plain" id="app-source">
+import React, { useState, useEffect, useMemo } from "react";
+import ReactDOM from "react-dom/client";
+import { Home, LayoutGrid, Heart, Building2, RotateCw, ScrollText, Sparkles, Compass, Moon, Flower2, ArrowLeft, ChevronLeft, Search, BookOpen, ChevronRight } from "lucide-react";
+
+// ---------- Content data ----------
+// Extracted from "Kumpulan Do'a & Dzikir dari Al-Qur'an dan Hadits — Jilid 1: Shalat"
+const DOA_DATA = [
+  {
+    "id": "masjid-menuju-ke-masjid-0",
+    "category": "masjid",
+    "categoryLabel": "Menuju & di Masjid",
+    "title": "Menuju ke Masjid",
+    "note": "Do'a ini diucapkan dalam perjalanan menuju masjid untuk shalat.",
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ ٱجعَل فِى قَلبِى نُورًا وَفِى لِسَانِى نُورًا وَفِى سَمعِى نُورًا وَفِى بَصَرِى نُورًا وَمِن فَوقِى نُورًا وَمِن تَحتِى نُورًا وَعَن يَمِينِى نُورًا وَعَن شِمَالِى نُورًا وَمِن أَمَامِى نُورًا وَمِن خَلفِى نُورًا وَاجعَل فِى نَفسِى نُورًا وَأَعظِم لِى نُورًا وَعَظِّم لِى نُورًا وَاجعَل لِى نُورًا وَاجعَلنِى نُورًا أَللَّٰهُمَّ أَعطِنِى نُورًا وَاجعَل فِى عَصَبِى نُورًا وَفِى لَحمِى نُورًا وَفِى دَمِى نُورًا وَفِى شَعرِى نُورًا وَفِى بَشَرِى نُورًا",
+        "translit": "Allaahummaj'al fii qalbii nuuran, wa fii lisaanii nuuran, wa fii sam'ii nuuran, wa fii basharii nuuran, wa min fawqii nuuran, wa min tahtii nuuran, wa 'an yamiinii nuuran, wa 'an syimaalii nuuran, wa min amaamii nuuran, wa min khalfii nuuran, waj'al fii nafsii nuuran, wa a'zhim lii nuuran, wa 'azhzhim lii nuuran, waj'al lii nuuran, waj'alnii nuuran, Allaahumma a'thinii nuuran, waj'al fii 'ashabii nuuran, wa fii lahmii nuuran, wa fii damii nuuran, wa fii sya'rii nuuran, wa fii basyarii nuuran.",
+        "translation": "Ya Allah, jadikanlah cahaya di hatiku, cahaya di lisanku, cahaya di pendengaranku, dan cahaya di penglihatanku. Jadikanlah cahaya dari atasku, dari bawahku, dari kananku, dari kiriku, dari depanku, dan dari belakangku. Jadikanlah cahaya dalam jiwaku, besarkanlah cahaya untukku, agungkanlah cahaya untukku, jadikanlah cahaya untukku, dan jadikanlah aku cahaya. Ya Allah, berikanlah cahaya kepadaku, jadikanlah cahaya pada urat sarafku, pada dagingku, pada darahku, pada rambutku, dan pada kulitku. [11]"
+      },
+      {
+        "arabic": "أَللَّٰهُمَّ ٱجعَل لِى نُورًا فِى قَبرِى... وَنُورًا فِى عِظَامِى",
+        "translit": "Allaahummaj'al lii nuuran fii qabrii wa nuuran fii 'izhaamii.",
+        "translation": "Ya Allah, jadikanlah cahaya untukku di kuburku... dan cahaya pada tulang-belulangku. [12]"
+      },
+      {
+        "arabic": "وَزِدنِى نُورًا وَزِدنِى نُورًا وَزِدنِى نُورًا",
+        "translit": "Wa zidnii nuuran, wa zidnii nuuran, wa zidnii nuuran.",
+        "translation": "Tambahkanlah cahaya untukku, tambahkanlah cahaya untukku, tambahkanlah cahaya untukku. [13]"
+      },
+      {
+        "arabic": "وَهَب لِى نُورًا عَلَى نُورٍ",
+        "translit": "Wa hab lii nuuran 'alaa nuur.",
+        "translation": "Anugerahkanlah kepadaku cahaya di atas cahaya. [14]"
+      }
+    ],
+    "sourceLines": [
+      "[11] Diriwayatkan oleh Al-Bukhari 11/116 (no. 6316) dan Muslim 1/526, 529-530 (no. 763), sampai bagian ini.",
+      "[12] At-Tirmidzi 5/483 (no. 3419).",
+      "[13] Al-Bukhari dalam Al-Adabul Mufrad (no. 695), hlm. 258. Lihat juga Al-Albani, Shahih Al-Adabul Mufrad (no. 536).",
+      "[14] Al-Bukhari, sebagaimana dinukil Al-Asqalani dalam Fathul Bari 11/118."
+    ],
+    "type": "doa",
+    "order": 1
+  },
+  {
+    "id": "masjid-ketika-masuk-masjid-1",
+    "category": "masjid",
+    "categoryLabel": "Menuju & di Masjid",
+    "title": "Ketika Masuk Masjid",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَعُوذُ بِاللَّهِ ٱلعَظِيمِ وَبِوَجهِهِ ٱلكَرِيمِ وَسُلطَانِهِ ٱلقَدِيمِ مِنَ ٱلشَّيطَانِ ٱلرَّجِيمِ",
+        "translit": "A'uudzu billaahil-'azhiim, wa bi wajhihil-kariim, wa sulthaanihil-qadiim, minasy-syaithaanir-rajiim.",
+        "translation": "Aku berlindung kepada Allah Yang Maha Agung, kepada Wajah-Nya Yang Mulia, dan kepada kekuasaan-Nya yang telah ada sejak dahulu, dari godaan setan yang terkutuk. [15]"
+      },
+      {
+        "arabic": "بِسمِ ٱللَّهِ",
+        "translit": "Bismillaah.",
+        "translation": "Dengan menyebut nama Allah. [16]"
+      },
+      {
+        "arabic": "وَالصَّلَاةُ وَالسَّلَامُ عَلَىٰ رَسُولِ ٱللَّهِ",
+        "translit": "Wash-shalaatu was-salaamu 'alaa Rasuulillaah.",
+        "translation": "Shalawat dan salam semoga tercurah atas Rasulullah. [17]"
+      },
+      {
+        "arabic": "أَللَّٰهُمَّ ٱفتَح لِىٓ أَبوَابَ رَحمَتِكَ",
+        "translit": "Allaahummaftah lii abwaaba rahmatik.",
+        "translation": "Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu. [18]"
+      }
+    ],
+    "sourceLines": [
+      "[15] Abu Dawud; dinilai shahih oleh Al-Albani dalam Shahihul Jaami'ish Shaghir (no. 4591).",
+      "[16] Ibnu As-Sunni (no. 88), dinilai baik (hasan) oleh Al-Albani.",
+      "[17] Abu Dawud 1/126; lihat juga Al-Albani, Shahihul Jaami'ish Shaghir 1/528.",
+      "[18] Muslim 1/494. Terdapat pula riwayat dalam Sunan Ibnu Majah dari Fathimah radhiyallahu 'anha dengan lafal: 'Ya Allah, ampunilah dosa-dosaku dan bukakanlah untukku pintu-pintu rahmat-Mu.' Dinilai shahih oleh Al-Albani karena ada hadits-hadits penguat. Lihat Shahih Ibnu Majah 1/128-129."
+    ],
+    "type": "doa",
+    "order": 2
+  },
+  {
+    "id": "masjid-ketika-keluar-dari-masjid-2",
+    "category": "masjid",
+    "categoryLabel": "Menuju & di Masjid",
+    "title": "Ketika Keluar dari Masjid",
+    "note": "Keluarlah dengan mendahulukan kaki kiri, [19] kemudian ucapkan:",
+    "parts": [
+      {
+        "arabic": "بِسمِ ٱللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَىٰ رَسُولِ ٱللَّهِ أَللَّٰهُمَّ إِنِّىٓ أَسأَلُكَ مِن فَضلِكَ أَللَّٰهُمَّ ٱعصِمنِى مِنَ ٱلشَّيطَانِ ٱلرَّجِيمِ",
+        "translit": "Bismillaah, wash-shalaatu was-salaamu 'alaa Rasuulillaah, Allaahumma innii as-aluka min fadhlik, Allaahumma'shimnii minasy-syaithaanir-rajiim.",
+        "translation": "Dengan menyebut nama Allah, dan shalawat serta salam semoga tercurah atas Rasulullah. Ya Allah, sesungguhnya aku memohon kepada-Mu karunia-Mu. Ya Allah, jagalah aku dari godaan setan yang terkutuk. [20]"
+      }
+    ],
+    "sourceLines": [
+      "[19] Al-Hakim, Al-Baihaqi 2/442; dinilai shahih oleh Al-Albani dalam Silsilah Ash-Shahihah 5/624.",
+      "[20] Sumber sama dengan sebelumnya. Kalimat terakhir diriwayatkan oleh Ibnu Majah, lihat Shahih Ibnu Majah 1/129."
+    ],
+    "type": "doa",
+    "order": 3
+  },
+  {
+    "id": "masjid-ketika-mendengar-adzan-3",
+    "category": "masjid",
+    "categoryLabel": "Menuju & di Masjid",
+    "title": "Ketika Mendengar Adzan",
+    "note": "Jawablah setiap kalimat adzan sebagaimana yang diucapkan mu'adzin, kecuali pada dua kalimat berikut:",
+    "parts": [
+      {
+        "arabic": "حَىَّ عَلَى ٱلصَّلَاةِ وَحَىَّ عَلَى ٱلفَلَاحِ — لَا حَولَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+        "translit": "Hayya 'alash-shalaah, hayya 'alal-falaah. — Laa hawla wa laa quwwata illaa billaah.",
+        "translation": "(Mu'adzin mengucapkan) 'Marilah menuju shalat, marilah menuju kemenangan.' (Maka jawablah) 'Tiada daya dan tiada kekuatan kecuali dengan (pertolongan) Allah.' [21]"
+      },
+      {
+        "arabic": "وَأَنَا أَشهَدُ أَن لَآ إِلَٰهَ إِلَّا ٱللَّهُ وَحدَهُ لَا شَرِيكَ لَهُ وَأَنَّ مُحَمَّدًا عَبدُهُ وَرَسُولُهُ رَضِيتُ بِاللَّهِ رَبًّا وَبِمُحَمَّدٍ رَسُولًا وَبِالإِسلَامِ دِينًا",
+        "translit": "Wa anaa asyhadu allaa ilaaha illallaahu wahdahu laa syariika lah, wa anna Muhammadan 'abduhu wa rasuuluh, radhiitu billaahi rabban, wa bi Muhammadin rasuulan, wa bil-islaami diinaa.",
+        "translation": "(Setelah mu'adzin mengucapkan dua kalimat syahadat, ucapkanlah) 'Dan aku pun bersaksi bahwa tiada sesembahan yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya, dan bahwa Muhammad adalah hamba dan utusan-Nya. Aku ridha Allah sebagai Rabb, Muhammad sebagai Rasul, dan Islam sebagai agama.' [22, 23]"
+      },
+      {
+        "arabic": "أَللَّٰهُمَّ رَبَّ هَٰذِهِ ٱلدَّعوَةِ ٱلتَّامَّةِ وَالصَّلَاةِ ٱلقَائِمَةِ ءَاتِ مُحَمَّدًا ٱلوَسِيلَةَ وَالفَضِيلَةَ وَابعَثهُ مَقَامًا مَحمُودًا ٱلَّذِى وَعَدتَّهُ إِنَّكَ لَا تُخلِفُ ٱلمِيعَادَ",
+        "translit": "Allaahumma rabba haadzihid-da'watit-taammah, wash-shalaatil-qaaimah, aati Muhammadanil-wasiilata wal-fadhiilah, wab'ats-hu maqaaman mahmuudanil-ladzii wa'adtah, [innaka laa tukhliful-mii'aad].",
+        "translation": "Setelah menjawab adzan, disunnahkan membaca shalawat berikut: [24]\n\nYa Allah, Rabb pemilik seruan yang sempurna ini dan shalat yang akan didirikan, berikanlah kepada Muhammad wasilah dan keutamaan, dan bangkitkanlah ia pada kedudukan terpuji yang telah Engkau janjikan kepadanya, [sesungguhnya Engkau tidak pernah mengingkari janji]. [25]\n\nAntara adzan dan iqamah adalah waktu yang mustajab untuk berdoa memohon kepada Allah bagi diri sendiri. [26]"
+      }
+    ],
+    "sourceLines": [
+      "[21] Al-Bukhari 1/152, Muslim 1/288.",
+      "[22] Muslim 1/290.",
+      "[23] Ibnu Khuzaimah 1/220.",
+      "[24] Muslim 1/288.",
+      "[25] Al-Bukhari 1/152; tambahan dalam kurung siku dari Al-Baihaqi 1/410 dengan sanad hasan. Lihat Tuhfatul Akhyar karya Syaikh Abdul Aziz bin Baz, hlm. 38.",
+      "[26] At-Tirmidzi, Abu Dawud, Ahmad; lihat juga Al-Albani, Irwaul Ghalil 1/262."
+    ],
+    "type": "doa",
+    "order": 4
+  },
+  {
+    "id": "gerakan-do-a-pembuka-iftitah-shalat-1-4",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Pembuka (Iftitah) Shalat (1)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ بَاعِد بَينِى وَبَينَ خَطَايَاىَ كَمَا بَاعَدتَ بَينَ ٱلمَشرِقِ وَالمَغرِبِ أَللَّٰهُمَّ نَقِّنِى مِن خَطَايَاىَ كَمَا يُنَقَّى ٱلثَّوبُ ٱلأَبيَضُ مِنَ ٱلدَّنَسِ أَللَّٰهُمَّ ٱغسِلنِى مِن خَطَايَاىَ بِالمَآءِ وَالثَّلجِ وَالبَرَدِ",
+        "translit": "Allaahumma baa'id bainii wa baina khathaayaaya kamaa baa'adta bainal-masyriqi wal-maghrib, Allaahumma naqqinii min khathaayaaya kamaa yunaqqats-tsaubul-abyadhu minad-danas, Allaahummaghsilnii min khathaayaaya bil-maa-i wats-tsalji wal-barad.",
+        "translation": "Ya Allah, jauhkanlah antara aku dan kesalahan-kesalahanku sebagaimana Engkau menjauhkan antara timur dan barat. Ya Allah, bersihkanlah aku dari kesalahan-kesalahanku sebagaimana kain putih dibersihkan dari kotoran. Ya Allah, cucilah aku dari kesalahan-kesalahanku dengan air, salju, dan embun. [27]"
+      }
+    ],
+    "sourceLines": [
+      "[27] Al-Bukhari 1/181, Muslim 1/419."
+    ],
+    "type": "doa",
+    "order": 1
+  },
+  {
+    "id": "gerakan-do-a-pembuka-iftitah-shalat-2-5",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Pembuka (Iftitah) Shalat (2)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "سُبحَانَكَ ٱللَّهُمَّ وَبِحَمدِكَ وَتَبَارَكَ ٱسمُكَ وَتَعَالَىٰ جَدُّكَ وَلَآ إِلَٰهَ غَيرُكَ",
+        "translit": "Subhaanakallaahumma wa bihamdika, wa tabaarakasmuka, wa ta'aalaa jadduka, wa laa ilaaha ghairuk.",
+        "translation": "Maha Suci Engkau ya Allah, dan segala puji bagi-Mu. Maha Berkah nama-Mu, Maha Tinggi keagungan-Mu, dan tiada sesembahan yang berhak disembah selain Engkau. [28]"
+      }
+    ],
+    "sourceLines": [
+      "[28] Abu Dawud 775, Ibnu Majah 806, An-Nasa'i 899, At-Tirmidzi 283. Lihat Al-Albani, Shahih At-Tirmidzi 1/77 dan Shahih Ibnu Majah 1/135."
+    ],
+    "type": "doa",
+    "order": 2
+  },
+  {
+    "id": "gerakan-do-a-pembuka-iftitah-shalat-3-6",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Pembuka (Iftitah) Shalat (3)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "وَجَّهتُ وَجهِىَ لِلَّذِى فَطَرَ ٱلسَّمَاوَاتِ وَالأَرضَ حَنِيفًا وَّمَآ أَنَا مِنَ ٱلمُشرِكِينَ إِنَّ صَلَاتِى وَنُسُكِى وَمَحيَاىَ وَمَمَاتِى لِلَّهِ رَبِّ العَالَمِينَ لَا شَرِيكَ لَهُ وَبِذَلِكَ أُمِرتُ وَأَنَا مِنَ ٱلمُسلِمِينَ",
+        "translit": "Wajjahtu wajhiya lilladzii fatharas-samaawaati wal-ardha haniifan wa maa ana minal-musyrikiin, inna shalaatii wa nusukii wa mahyaaya wa mamaatii lillaahi rabbil-'aalamiin, laa syariika lah, wa bidzaalika umirtu wa ana minal-muslimiin.",
+        "translation": "Aku hadapkan wajahku dengan lurus kepada Zat yang menciptakan langit dan bumi, dan aku bukan termasuk orang-orang musyrik. Sesungguhnya shalatku, ibadahku, hidupku, dan matiku hanyalah untuk Allah, Rabb semesta alam, tiada sekutu bagi-Nya. Demikianlah aku diperintahkan, dan aku termasuk orang-orang yang berserah diri (muslim)."
+      },
+      {
+        "arabic": "أَللَّٰهُمَّ أَنتَ ٱلمَلِكُ لَآ إِلَهَ إِلَّآ أَنتَ أَنتَ رَبِّى وَأَنَا عَبدُكَ ظَلَمتُ نَفسِى وَاعتَرَفتُ بِذَنبِى فَاغفِر لِى ذُنُوبِى جَمِيعًا إِنَّهُ لَا يَغفِرُ ٱلذُّنُوبَ إِلَّآ أَنتَ وَاهدِنِى لِأَحسَنِ ٱلأَخلَاقِ لَا يَهدِى لِأَحسَنِهَا إِلَّآ أَنتَ وَاصرِف عَنِّى سَيِّئَهَا لَا يَصرِفُ عَنِّى سَيِّئَهَا إِلَّآ أَنتَ",
+        "translit": "Allaahumma antal-maliku laa ilaaha illaa anta, anta rabbii wa ana 'abduka, zhalamtu nafsii wa'taraftu bidzanbii, faghfir lii dzunuubii jamii'aa, innahu laa yaghfirudz-dzunuuba illaa anta, wahdinii li-ahsanil-akhlaaqi laa yahdii li-ahsanihaa illaa anta, washrif 'annii sayyi-ahaa laa yashrifu 'annii sayyi-ahaa illaa anta.",
+        "translation": "Ya Allah, Engkaulah Sang Raja, tiada sesembahan yang berhak disembah selain Engkau. Engkau Rabb-ku dan aku hamba-Mu. Aku telah menzalimi diriku dan mengakui dosaku, maka ampunilah seluruh dosaku, sesungguhnya tiada yang mengampuni dosa selain Engkau. Tunjukkanlah aku kepada akhlak yang paling baik, sebab tiada yang dapat menunjukkan kepadanya selain Engkau. Jauhkanlah aku dari akhlak yang buruk, sebab tiada yang dapat menjauhkannya dariku selain Engkau."
+      },
+      {
+        "arabic": "لَبَّيكَ وَسَعدَيكَ وَالخَيرُ كُلُّهُ فِى يَدَيكَ وَالشَّرُّ لَيسَ إِلَيكَ أَنَا بِكَ وَإِلَيكَ تَبَارَكتَ وَتَعَالَيتَ أَستَغفِرُكَ وَأَتُوبُ إِلَيكَ",
+        "translit": "Labbaika wa sa'daika wal-khairu kulluhu fii yadaik, wasy-syarru laisa ilaik, anaa bika wa ilaik, tabaarakta wa ta'aalait, astaghfiruka wa atuubu ilaik.",
+        "translation": "Aku penuhi panggilan-Mu dan aku bersegera menaati-Mu, seluruh kebaikan ada di tangan-Mu, dan keburukan tidaklah dinisbahkan kepada-Mu. Aku bergantung kepada-Mu dan akan kembali kepada-Mu. Maha Berkah dan Maha Tinggi Engkau, aku memohon ampun kepada-Mu dan bertaubat kepada-Mu. [29]"
+      }
+    ],
+    "sourceLines": [
+      "[29] Muslim 1/534."
+    ],
+    "type": "doa",
+    "order": 3
+  },
+  {
+    "id": "gerakan-do-a-pembuka-iftitah-shalat-4-7",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Pembuka (Iftitah) Shalat (4)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ رَبَّ جِبرَائِيلَ وَمِيكَائِيلَ وَإِسرَافِيلَ فَاطِرَ ٱلسَّمَاوَاتِ وَالأَرضِ عَالِمَ ٱلغَيبِ وَالشَّهَادَةِ أَنتَ تَحكُمُ بَينَ عِبَادِكَ فِيمَا كَانُوا فِيهِ يَختَلِفُونَ إِهدِنِى لِمَا ٱختُلِفَ فِيهِ مِنَ ٱلحَقِّ بِإِذنِكَ إِنَّكَ تَهدِى مَن تَشَاءُ إِلَىٰ صِرَاطٍ مُستَقِيمٍ",
+        "translit": "Allaahumma rabba jibraa-iila wa miikaa-iila wa israafiil, faathiras-samaawaati wal-ardh, 'aalimal-ghaibi wasy-syahaadah, anta tahkumu baina 'ibaadika fiimaa kaanuu fiihi yakhtalifuun, ihdinii limakhtulifa fiihi minal-haqqi bi-idznik, innaka tahdii man tasyaa-u ilaa shiraathim-mustaqiim.",
+        "translation": "Ya Allah, Rabb malaikat Jibril, Mikail, dan Israfil, Pencipta langit dan bumi, Yang Mengetahui perkara gaib dan yang tampak. Engkaulah yang memutuskan perkara di antara hamba-hamba-Mu pada apa yang mereka perselisihkan. Tunjukilah aku kepada kebenaran dalam perkara yang diperselisihkan itu dengan izin-Mu. Sesungguhnya Engkau menunjuki siapa yang Engkau kehendaki ke jalan yang lurus. [30]"
+      }
+    ],
+    "sourceLines": [
+      "[30] Muslim 1/534."
+    ],
+    "type": "doa",
+    "order": 4
+  },
+  {
+    "id": "gerakan-do-a-pembuka-iftitah-shalat-5-8",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Pembuka (Iftitah) Shalat (5)",
+    "note": "Diucapkan tiga kali:",
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُ أَكبَرُ كَبِيرًا أَللَّٰهُ أَكبَرُ كَبِيرًا أَللَّٰهُ أَكبَرُ كَبِيرًا وَالحَمدُ لِلَّهِ كَثِيرًا وَالحَمدُ لِلَّهِ كَثِيرًا وَالحَمدُ لِلَّهِ كَثِيرًا وَسُبحَانَ ٱللَّهِ بُكرَةً وَّأَصِيلًا",
+        "translit": "Allaahu akbaru kabiiraa, Allaahu akbaru kabiiraa, Allaahu akbaru kabiiraa, wal-hamdu lillaahi katsiiraa, wal-hamdu lillaahi katsiiraa, wal-hamdu lillaahi katsiiraa, wa subhaanallaahi bukratan wa ashiilaa.",
+        "translation": "Allah Maha Besar dengan sebesar-besarnya (3x). Segala puji bagi Allah dengan pujian yang banyak (3x). Maha Suci Allah pada waktu pagi dan petang."
+      },
+      {
+        "arabic": "أَعُوذُ بِاللَّهِ مِنَ ٱلشَّيطَانِ مِن نَفخِهِ وَنَفثِهِ وَهَمزِهِ",
+        "translit": "A'uudzu billaahi minasy-syaithaani min nafkhihi wa naftsihi wa hamzih.",
+        "translation": "Aku berlindung kepada Allah dari setan, dari tiupannya, dari bisikan syairnya (yang batil), dan dari godaannya yang membawa kepada kegilaan. [31]"
+      }
+    ],
+    "sourceLines": [
+      "[31] Abu Dawud 1/203, Ibnu Majah 1/265, Ahmad 4/85. Diriwayatkan pula hadits yang serupa oleh Muslim 1/420."
+    ],
+    "type": "doa",
+    "order": 5
+  },
+  {
+    "id": "gerakan-do-a-pembuka-ketika-bangun-untuk-shalat-malam-qiyamul-lail-9",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Pembuka Ketika Bangun untuk Shalat Malam (Qiyamul Lail)",
+    "note": "Nabi* ⁧ﷺ⁩ *membaca do'a berikut ketika bangun malam untuk mengerjakan shalat malam (qiyamul lail):",
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ لَكَ ٱلحَمدُ أَنتَ نُورُ ٱلسَّمَاوَاتِ وَالأَرضِ وَمَن فِيهِنَّ وَلَكَ ٱلحَمدُ أَنتَ قَيِّمُ ٱلسَّمَاوَاتِ وَالأَرضِ وَمَن فِيهِنَّ وَلَكَ ٱلحَمدُ أَنتَ رَبُّ ٱلسَّمَاوَاتِ وَالأَرضِ وَمَن فِيهِنَّ وَلَكَ ٱلحَمدُ لَكَ مُلكُ ٱلسَّمَاوَاتِ وَالأَرضِ وَمَن فِيهِنَّ وَلَكَ ٱلحَمدُ أَنتَ مَلِكُ ٱلسَّمَاوَاتِ وَالأَرضِ",
+        "translit": "Allaahumma lakal-hamdu anta nuurus-samaawaati wal-ardhi wa man fiihinn, wa lakal-hamdu anta qayyimus-samaawaati wal-ardhi wa man fiihinn, wa lakal-hamdu anta rabbus-samaawaati wal-ardhi wa man fiihinn, wa lakal-hamdu laka mulkus-samaawaati wal-ardhi wa man fiihinn, wa lakal-hamdu antal malikus-samaawaati wal-ardh.",
+        "translation": "Ya Allah, bagi-Mu segala puji, Engkau cahaya langit dan bumi serta siapa saja yang ada di dalamnya. Bagi-Mu segala puji, Engkau penopang langit dan bumi serta siapa saja yang ada di dalamnya. Bagi-Mu segala puji, Engkau Rabb langit dan bumi serta siapa saja yang ada di dalamnya. Bagi-Mu segala puji, milik-Mu kerajaan langit dan bumi serta siapa saja yang ada di dalamnya. Bagi-Mu segala puji, Engkau Raja langit dan bumi."
+      },
+      {
+        "arabic": "وَلَكَ ٱلحَمدُ أَنتَ ٱلحَقُّ وَوَعدُكَ ٱلحَقُّ وَقَولُكَ ٱلحَقُّ وَلِقَآؤُكَ ٱلحَقُّ وَالجَنَّةُ حَقٌّ وَالنَّارُ حَقٌّ وَالنَّبِيُّونَ حَقٌّ وَمُحَمَّدٌ حَقٌّ وَالسَّاعَةُ حَقٌّ",
+        "translit": "Wa lakal-hamd, antal-haqq, wa wa'dukal-haqq, wa qauluqal-haqq, wa liqaa-ukal-haqq, wal-jannatu haqq, wan-naaru haqq, wan-nabiyyuuna haqq, wa Muhammadun haqq, was-saa'atu haqq.",
+        "translation": "Dan bagi-Mu segala puji, Engkau Zat Yang Hak, janji-Mu benar, firman-Mu benar, perjumpaan dengan-Mu pasti benar, surga itu benar, neraka itu benar, para nabi itu benar, Muhammad itu benar, dan hari kiamat itu benar."
+      },
+      {
+        "arabic": "أَللَّٰهُمَّ لَكَ أَسلَمتُ وَعَلَيكَ تَوَكَّلتُ وَبِكَ ءَامَنتُ وَإِلَيكَ أَنَبتُ وَبِكَ خَاصَمتُ وَإِلَيكَ حَاكَمتُ فَاغفِر لِى مَا قَدَّمتُ وَمَا أَخَّرتُ وَمَا أَسرَرتُ وَمَا أَعلَنتُ",
+        "translit": "Allaahumma laka aslamtu, wa 'alaika tawakkaltu, wa bika aamantu, wa ilaika anabtu, wa bika khaashamtu, wa ilaika haakamtu, faghfir lii maa qaddamtu wa maa akhkhartu, wa maa asrartu wa maa a'lantu.",
+        "translation": "Ya Allah, hanya kepada-Mu aku berserah diri, hanya kepada-Mu aku bertawakal, hanya kepada-Mu aku beriman, hanya kepada-Mu aku bertaubat, hanya dengan (pertolongan)-Mu aku berbantah, dan hanya kepada-Mu (hukum)-Mu aku berhukum. Maka ampunilah dosaku yang telah lalu dan yang akan datang, yang aku sembunyikan dan yang aku nyatakan."
+      },
+      {
+        "arabic": "أَنتَ ٱلمُقَدِّمُ وَأَنتَ ٱلمُؤَخِّرُ لَا إِلَٰهَ إِلَّا أَنتَ",
+        "translit": "Antal-muqaddimu wa antal-mu-akhkhiru laa ilaaha illaa anta.",
+        "translation": "Engkaulah Yang Mendahulukan dan Engkaulah Yang Mengakhirkan, tiada sesembahan yang berhak disembah selain Engkau."
+      },
+      {
+        "arabic": "أَنتَ إِلَٰهِى لَا إِلَٰهَ إِلَّآ أَنتَ",
+        "translit": "Anta ilaahii laa ilaaha illaa anta.",
+        "translation": "Engkaulah sesembahanku, tiada sesembahan yang berhak disembah selain Engkau. [32]"
+      }
+    ],
+    "sourceLines": [
+      "[32] Al-Bukhari, sebagaimana dinukil Al-Asqalani dalam Fathul Bari 3/3, 11/116, 13/371, 423, 465. Lihat juga riwayat Muslim yang lebih ringkas, 1/532."
+    ],
+    "type": "doa",
+    "order": 6
+  },
+  {
+    "id": "gerakan-bacaan-ketika-ruku-1-10",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Ruku' (1)",
+    "note": "Diucapkan tiga kali:",
+    "parts": [
+      {
+        "arabic": "سُبحَانَ رَبِّىَ ٱلعَظِيمِ",
+        "translit": "Subhaana rabbiyal-'azhiim.",
+        "translation": "Maha Suci Rabb-ku Yang Maha Agung. [33]"
+      }
+    ],
+    "sourceLines": [
+      "[33] Abu Dawud 870, Ibnu Majah 897, An-Nasa'i 1107, At-Tirmidzi 262, Ahmad 3514. Lihat Al-Albani, Shahih At-Tirmidzi 1/83."
+    ],
+    "type": "doa",
+    "order": 7
+  },
+  {
+    "id": "gerakan-bacaan-ketika-ruku-2-11",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Ruku' (2)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "سُبحَانَكَ ٱللَّهُمَّ رَبَّنَا وَبِحَمدِكَ أَللَّٰهُمَّ ٱغفِر لِى",
+        "translit": "Subhaanakallaahumma rabbanaa wa bihamdik, Allaahummaghfir lii.",
+        "translation": "Maha Suci Engkau ya Allah, Rabb kami, dan segala puji bagi-Mu. Ya Allah, ampunilah aku. [34]"
+      }
+    ],
+    "sourceLines": [
+      "[34] Al-Bukhari 1/99, Muslim 1/350."
+    ],
+    "type": "doa",
+    "order": 8
+  },
+  {
+    "id": "gerakan-bacaan-ketika-ruku-3-12",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Ruku' (3)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "سُبُّوحٌ قُدُّوسٌ رَبُّ ٱلمَلَائِكَةِ وَالرُّوحِ",
+        "translit": "Subbuuhun, quddusun, rabbul-malaa-ikati war-ruuh.",
+        "translation": "Maha Suci, Maha Kudus, Rabb para malaikat dan ruh (Jibril). [35]"
+      }
+    ],
+    "sourceLines": [
+      "[35] Muslim 1/353, Abu Dawud 1/230."
+    ],
+    "type": "doa",
+    "order": 9
+  },
+  {
+    "id": "gerakan-bacaan-ketika-ruku-4-13",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Ruku' (4)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ لَكَ رَكَعتُ وَبِكَ ءَامَنتُ وَلَكَ أَسلَمتُ خَشَعَ لَكَ سَمعِى وَبَصَرِى وَمُخِّى وَعَظمِى وَعَصَبِى وَمَا ٱستَقَلَّت بِهِ قَدَمِى",
+        "translit": "Allaahumma laka raka'tu, wa bika aamantu, wa laka aslamtu, khasya'a laka sam'ii wa basharii wa mukhkhii wa 'azhmii wa 'ashabii wa mastaqallat bihi qadamii.",
+        "translation": "Ya Allah, hanya kepada-Mu aku ruku', hanya kepada-Mu aku beriman, dan hanya kepada-Mu aku berserah diri. Pendengaranku, penglihatanku, otakku, tulangku, uratku, dan seluruh yang ditopang oleh kakiku tunduk kepada-Mu. [36]"
+      }
+    ],
+    "sourceLines": [
+      "[36] Muslim 1/534, Abu Dawud 760-761, An-Nasa'i 1049, At-Tirmidzi 3421. Kalimat terakhir diriwayatkan oleh Ibnu Khuzaimah 907."
+    ],
+    "type": "doa",
+    "order": 10
+  },
+  {
+    "id": "gerakan-bacaan-ketika-ruku-5-14",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Ruku' (5)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "سُبحَانَ ذِى ٱلجَبَرُوتِ وَالمَلَكُوتِ وَالكِبرِيَآءِ وَالعَظَمَةِ",
+        "translit": "Subhaana dzil-jabaruuti wal-malakuuti wal-kibriyaa-i wal-'azhamah.",
+        "translation": "Maha Suci Pemilik keperkasaan, kerajaan, kebesaran, dan keagungan. [37]"
+      }
+    ],
+    "sourceLines": [
+      "[37] Abu Dawud 1/230, An-Nasa'i, Ahmad; sanadnya hasan (baik)."
+    ],
+    "type": "doa",
+    "order": 11
+  },
+  {
+    "id": "gerakan-bacaan-ketika-bangkit-dari-ruku-i-tidal-1-15",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Bangkit dari Ruku' (I'tidal) (1)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "سَمِعَ ٱللَّهُ لِمَن حَمِدَهُ",
+        "translit": "Sami'allaahu liman hamidah.",
+        "translation": "Allah mendengar orang yang memuji-Nya. [38]"
+      }
+    ],
+    "sourceLines": [
+      "[38] Al-Bukhari, sebagaimana dinukil Al-Asqalani dalam Fathul Bari 2/282."
+    ],
+    "type": "doa",
+    "order": 12
+  },
+  {
+    "id": "gerakan-bacaan-ketika-bangkit-dari-ruku-i-tidal-2-16",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Bangkit dari Ruku' (I'tidal) (2)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "رَبَّنَا وَلَكَ ٱلحَمدُ حَمدًا كَثِيرًا طَيِّبًا مُبارَكًا فِيهِ",
+        "translit": "Rabbanaa wa lakal-hamdu hamdan katsiiran thayyiban mubaarakan fiih.",
+        "translation": "Wahai Rabb kami, bagi-Mu segala puji, pujian yang banyak, baik, dan penuh berkah. [39]"
+      }
+    ],
+    "sourceLines": [
+      "[39] Al-Bukhari, sebagaimana dinukil Al-Asqalani dalam Fathul Bari 2/284."
+    ],
+    "type": "doa",
+    "order": 13
+  },
+  {
+    "id": "gerakan-bacaan-ketika-bangkit-dari-ruku-i-tidal-3-17",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Bangkit dari Ruku' (I'tidal) (3)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "مِلءَ ٱلسَّمَاوَاتِ وَمِلءَ ٱلأَرضِ وَمَا بَينَهُمَا وَمِلءَ مَا شِئتَ مِن شَيءٍ بَعدُ أَهلَ ٱلثَّنَآءِ وَالمَجدِ أَحَقُّ مَا قَالَ ٱلعَبدُ وَكُلُّنَا لَكَ عَبدٌ أَللَّٰهُمَّ لَا مَانِعَ لِمَا أَعطَيتَ وَلَا مُعطِىَ لِمَا مَنَعتَ وَلَا يَنفَعُ ذَا ٱلجَدِّ مِنكَ ٱلجَدُّ",
+        "translit": "Mil-as-samaawaati wa mil-al-ardhi wa maa bainahumaa, wa mil-a maa syi'ta min syai-in ba'd, ahlats-tsanaa-i wal-majd, ahaqqu maa qaalal-'abd, wa kullunaa laka 'abd, Allaahumma laa maani'a limaa a'thaita, wa laa mu'thiya limaa mana'ta, wa laa yanfa'u dzal-jaddi minkal-jadd.",
+        "translation": "(Pujian) yang memenuhi langit, memenuhi bumi, memenuhi apa yang ada di antara keduanya, dan memenuhi apa saja yang Engkau kehendaki setelah itu. Wahai Zat yang berhak dipuji dan diagungkan, itulah ucapan yang paling benar dari seorang hamba, dan kami semua adalah hamba-Mu. Ya Allah, tiada yang dapat mencegah apa yang Engkau berikan, dan tiada yang dapat memberi apa yang Engkau cegah, dan kekayaan seseorang tidak bermanfaat baginya untuk (menyelamatkannya) dari-Mu. [40]"
+      }
+    ],
+    "sourceLines": [
+      "[40] Muslim 1/346."
+    ],
+    "type": "doa",
+    "order": 14
+  },
+  {
+    "id": "gerakan-bacaan-ketika-sujud-1-18",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Sujud (1)",
+    "note": "Diucapkan tiga kali:",
+    "parts": [
+      {
+        "arabic": "سُبحَانَ رَبِّىَ ٱلَاعلَىٰ",
+        "translit": "Subhaana rabbiyal-a'laa.",
+        "translation": "Maha Suci Rabb-ku Yang Maha Tinggi. [41]"
+      }
+    ],
+    "sourceLines": [
+      "[41] Abu Dawud, Ibnu Majah, An-Nasa'i, At-Tirmidzi, Ahmad. Lihat juga Al-Albani, Shahih At-Tirmidzi 1/83."
+    ],
+    "type": "doa",
+    "order": 15
+  },
+  {
+    "id": "gerakan-bacaan-ketika-sujud-2-19",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Sujud (2)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "سُبحَانَكَ ٱللَّهُمَّ رَبَّنَا وَبِحَمدِكَ أَللَّٰهُمَّ ٱغفِر لِى",
+        "translit": "Subhaanakallaahumma rabbanaa wa bihamdik, Allaahummaghfir lii.",
+        "translation": "Maha Suci Engkau ya Allah, Rabb kami, dan segala puji bagi-Mu. Ya Allah, ampunilah aku. [42]"
+      }
+    ],
+    "sourceLines": [
+      "[42] Al-Bukhari 794, Muslim 868; lihat do'a no. 9c berikut."
+    ],
+    "type": "doa",
+    "order": 16
+  },
+  {
+    "id": "gerakan-bacaan-ketika-sujud-3-20",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Sujud (3)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "سُبُّوحٌ قُدُّوسٌ رَبُّ ٱلمَلَائِكَةِ وَالرُّوحِ",
+        "translit": "Subbuuhun, quddusun, rabbul-malaa-ikati war-ruuh.",
+        "translation": "Maha Suci, Maha Kudus, Rabb para malaikat dan ruh (Jibril). [43]"
+      }
+    ],
+    "sourceLines": [
+      "[43] Muslim 1/533; lihat do'a no. 9d berikut."
+    ],
+    "type": "doa",
+    "order": 17
+  },
+  {
+    "id": "gerakan-bacaan-ketika-sujud-4-21",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Sujud (4)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ لَكَ سَجَدتُ وَبِكَ ءَامَنتُ وَلَكَ أَسلَمتُ سَجَدَ وَجهِىَ لِلَّذِى خَلَقَهُ وَصَوَّرَهُ وَشَقَّ سَمعَهُ وَبَصَرَهُ تَبَارَكَ ٱللَّهُ أَحسَنُ ٱلخَالِقِينَ",
+        "translit": "Allaahumma laka sajadtu wa bika aamantu wa laka aslamtu, sajada wajhiya lilladzii khalaqahu wa shawwarahu wa syaqqa sam'ahu wa basharahu, tabaarakallaahu ahsanul-khaaliqiin.",
+        "translation": "Ya Allah, hanya kepada-Mu aku bersujud, hanya kepada-Mu aku beriman, dan hanya kepada-Mu aku berserah diri. Wajahku bersujud kepada Zat yang menciptakannya, membentuknya, dan membukakan pendengaran serta penglihatannya. Maha Berkah Allah, sebaik-baik Pencipta. [44]"
+      }
+    ],
+    "sourceLines": [
+      "[44] Muslim 1/534 dan lainnya."
+    ],
+    "type": "doa",
+    "order": 18
+  },
+  {
+    "id": "gerakan-bacaan-ketika-sujud-5-22",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Sujud (5)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "سُبحَانَ ذِى ٱلجَبَرُوتِ وَالمَلَكُوتِ وَالكِبرِيَآءِ وَالعَظَمَةِ",
+        "translit": "Subhaana dzil-jabaruuti wal-malakuuti wal-kibriyaa-i wal-'azhamah.",
+        "translation": "Maha Suci Pemilik keperkasaan, kerajaan, kebesaran, dan keagungan. [45]"
+      }
+    ],
+    "sourceLines": [
+      "[45] Abu Dawud 1/230, An-Nasa'i, Ahmad. Lihat juga Al-Albani, Shahih Abu Dawud 1/166."
+    ],
+    "type": "doa",
+    "order": 19
+  },
+  {
+    "id": "gerakan-bacaan-ketika-sujud-6-23",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Sujud (6)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ ٱغفِر لِى ذَنبِى كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَءَاخِرَهُ وَعَلَانِيَتَهُ وَسِرَّهُ",
+        "translit": "Allaahummaghfir lii dzanbii kullahu, diqqahu wa jillahu, wa awwalahu wa aakhirahu, wa 'alaaniyatahu wa sirrahu.",
+        "translation": "Ya Allah, ampunilah seluruh dosaku, yang kecil maupun yang besar, yang pertama maupun yang terakhir, yang tampak maupun yang tersembunyi. [46]"
+      }
+    ],
+    "sourceLines": [
+      "[46] Muslim 1/350."
+    ],
+    "type": "doa",
+    "order": 20
+  },
+  {
+    "id": "gerakan-bacaan-ketika-sujud-7-24",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Ketika Sujud (7)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أللّهُـمَّ إِنِّـي أَعـوذُ بِرِضـاكَ مِنْ سَخَطِـك، وَبِمُعـافاتِـكَ مِنْ عُقوبَـتِك، وَأَعـوذُ بِكَ مِنْـك، لا أُحْصـي ثَنـاءً عَلَـيْك، أَنْـتَ كَمـا أَثْنَـيْتَ عَلـى نَفْسـِك",
+        "translit": "Allaahumma innii a'uudzu biridhaaka min sakhathik, wa bimu'aafaatika min 'uquubatik, wa a'uudzu bika minka, laa uhshii tsanaa-an 'alaika, anta kamaa atsnaita 'alaa nafsik.",
+        "translation": "Ya Allah, aku berlindung dengan keridhaan-Mu dari kemurkaan-Mu, dan dengan ampunan-Mu dari siksaan-Mu. Aku berlindung kepada-Mu dari (siksaan)-Mu. Aku tidak sanggup menghitung pujian atas-Mu, Engkau adalah sebagaimana Engkau memuji diri-Mu sendiri. [47]"
+      }
+    ],
+    "sourceLines": [
+      "[47] Muslim 1/352."
+    ],
+    "type": "doa",
+    "order": 21
+  },
+  {
+    "id": "gerakan-bacaan-di-antara-dua-sujud-1-27",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan di Antara Dua Sujud (1)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "رَبِّ ٱغفِر لِى رَبِّ ٱغفِر لِى",
+        "translit": "Rabbighfir lii, rabbighfir lii.",
+        "translation": "Wahai Rabb-ku, ampunilah aku. Wahai Rabb-ku, ampunilah aku. [48]"
+      }
+    ],
+    "sourceLines": [
+      "[48] Abu Dawud 1/231. Lihat juga Al-Albani, Shahih Ibnu Majah 1/148."
+    ],
+    "type": "doa",
+    "order": 22
+  },
+  {
+    "id": "gerakan-bacaan-di-antara-dua-sujud-2-28",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan di Antara Dua Sujud (2)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ ٱغفِر لِى وَارحَمنِى وَاهدِنِى وَاجبُرنِى وَعَافِنِى وَارزُقنِى وَارفَعنِى",
+        "translit": "Allaahummaghfir lii, warhamnii, wahdinii, wajburnii, wa 'aafinii, warzuqnii, warfa'nii.",
+        "translation": "Ya Allah, ampunilah aku, sayangilah aku, berilah aku petunjuk, cukupkanlah kekuranganku, sejahterakanlah aku, berilah aku rezeki, dan angkatlah derajatku. [49]"
+      }
+    ],
+    "sourceLines": [
+      "[49] Abu Dawud 1/231, Ibnu Majah 898, At-Tirmidzi 284-285. Lihat juga Al-Albani, Shahih At-Tirmidzi 1/90 dan Shahih Ibnu Majah 1/148."
+    ],
+    "type": "doa",
+    "order": 23
+  },
+  {
+    "id": "gerakan-bacaan-tasyahud-29",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Bacaan Tasyahud",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَلتَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ أَلسَّلَامُ عَلَيكَ أَيُّهَا ٱلنَّبِىُّ وَرَحمَةُ ٱللَّهِ وَبَرَكَاتُهُ أَلسَّلَامُ عَلَينَا وَعَلَىٰ عِبَادِ ٱللَّهِ ٱلصَّالِحِينَ أَشهَدُ أَن لَآ إِلَٰهَ إِلَّا ٱللَّهُ وَأَشهَدُ أَنَّ مُحَمَّدًا عَبدُهُ وَرَسُولُهُ",
+        "translit": "At-tahiyyaatu lillaahi wash-shalawaatu wath-thayyibaat, as-salaamu 'alaika ayyuhan-nabiyyu wa rahmatullaahi wa barakaatuh, as-salaamu 'alainaa wa 'alaa 'ibaadillaahish-shaalihiin, asy-hadu allaa ilaaha illallaah, wa asy-hadu anna Muhammadan 'abduhu wa rasuuluh.",
+        "translation": "Segala penghormatan, shalawat, dan kalimat yang baik hanyalah milik Allah. Semoga keselamatan, rahmat Allah, dan berkah-Nya senantiasa tercurah kepadamu, wahai Nabi. Semoga keselamatan tercurah kepada kami dan kepada hamba-hamba Allah yang saleh. Aku bersaksi bahwa tiada sesembahan yang berhak disembah selain Allah, dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya. [50]"
+      }
+    ],
+    "sourceLines": [
+      "[50] Al-Bukhari, sebagaimana dinukil Al-Asqalani dalam Fathul Bari 1/13, Muslim 1/301."
+    ],
+    "type": "doa",
+    "order": 24
+  },
+  {
+    "id": "gerakan-shalawat-kepada-nabi-setelah-tasyahud-1-30",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Shalawat kepada Nabi ⁧ﷺ⁩ Setelah Tasyahud (1)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيتَ عَلَىٰ إِبرَاهِيمَ وَعَلَىٰ آلِ إِبرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ أَللَّٰهُمَّ بَارِك عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا بَارَكتَ عَلَىٰ إِبرَاهِيمَ وَعَلَىٰ آلِ إِبرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+        "translit": "Allaahumma shalli 'alaa Muhammadin wa 'alaa aali Muhammad, kamaa shallaita 'alaa Ibraahiima wa 'alaa aali Ibraahiim, innaka hamiidum-majiid. Allaahumma baarik 'alaa Muhammadin wa 'alaa aali Muhammad, kamaa baarakta 'alaa Ibraahiima wa 'alaa aali Ibraahiim, innaka hamiidum-majiid.",
+        "translation": "Ya Allah, limpahkanlah shalawat kepada Muhammad dan keluarga Muhammad sebagaimana Engkau limpahkan shalawat kepada Ibrahim dan keluarga Ibrahim, sesungguhnya Engkau Maha Terpuji lagi Maha Mulia. Ya Allah, berkahilah Muhammad dan keluarga Muhammad sebagaimana Engkau berkahi Ibrahim dan keluarga Ibrahim, sesungguhnya Engkau Maha Terpuji lagi Maha Mulia. [51]"
+      }
+    ],
+    "sourceLines": [
+      "[51] Al-Bukhari, sebagaimana dinukil Al-Asqalani dalam Fathul Bari 6/408."
+    ],
+    "type": "doa",
+    "order": 25
+  },
+  {
+    "id": "gerakan-shalawat-kepada-nabi-setelah-tasyahud-2-31",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Shalawat kepada Nabi ⁧ﷺ⁩ Setelah Tasyahud (2)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَّعَلَىٰ أَزوَاجِهِ وَذُرِّيَّتِهِ كَمَا صَلَّيتَ عَلَىٰ آلِ إِبرَاهِيمَ وَبَارِك عَلَىٰ مُحَمَّدٍ وَّعَلَىٰ أَزوَاجِهِ وَذُرِّيَّتِهِ كَمَا بَارَكتَ عَلَىٰ آلِ إِبرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+        "translit": "Allaahumma shalli 'alaa Muhammadin wa 'alaa azwaajihi wa dzurriyyatih, kamaa shallaita 'alaa aali Ibraahiim, wa baarik 'alaa Muhammadin wa 'alaa azwaajihi wa dzurriyyatih, kamaa baarakta 'alaa aali Ibraahiim, innaka hamiidum-majiid.",
+        "translation": "Ya Allah, limpahkanlah shalawat kepada Muhammad, istri-istrinya, dan keturunannya, sebagaimana Engkau limpahkan shalawat kepada keluarga Ibrahim. Berkahilah Muhammad, istri-istrinya, dan keturunannya, sebagaimana Engkau berkahi keluarga Ibrahim, sesungguhnya Engkau Maha Terpuji lagi Maha Mulia. [52]"
+      }
+    ],
+    "sourceLines": [
+      "[52] Al-Bukhari, sebagaimana dinukil Al-Asqalani dalam Fathul Bari 6/407, Muslim 1/306."
+    ],
+    "type": "doa",
+    "order": 26
+  },
+  {
+    "id": "gerakan-do-a-setelah-tasyahud-akhir-sebelum-salam-1-perlindungan-dari-adzab-kubur-fitnah-kehidupan-dan-kematian-serta-dajjal-32",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Setelah Tasyahud Akhir Sebelum Salam (1): Perlindungan dari Adzab Kubur, Fitnah Kehidupan dan Kematian, serta Dajjal",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِنِّى أَعُوذُ بِكَ مِن عَذَابِ ٱلقَبرِ وَمِن عَذَابِ جَهَنَّمَ وَمِن فِتنَةِ ٱلمَحيَا وَالمَمَاتِ وَمِن شَرِّ فِتنَةِ ٱلمَسِيحِ ٱلدَّجَّالِ",
+        "translit": "Allaahumma innii a'uudzu bika min 'adzaabil-qabri, wa min 'adzaabi jahannam, wa min fitnatil-mahyaa wal-mamaat, wa min syarri fitnatil-masiihid-dajjaal.",
+        "translation": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari azab kubur, dari azab neraka Jahanam, dari fitnah kehidupan dan kematian, dan dari keburukan fitnah Al-Masih Dajjal. [53]"
+      }
+    ],
+    "sourceLines": [
+      "[53] Al-Bukhari 2/102, Muslim 1/412 (lafal ini menurut riwayat Muslim)."
+    ],
+    "type": "doa",
+    "order": 27
+  },
+  {
+    "id": "gerakan-do-a-setelah-tasyahud-akhir-sebelum-salam-2-perlindungan-dari-adzab-kubur-fitnah-dajjal-dosa-dan-utang-33",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Setelah Tasyahud Akhir Sebelum Salam (2): Perlindungan dari Adzab Kubur, Fitnah Dajjal, Dosa, dan Utang",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِنِّى أَعُوذُ بِكَ مِن عَذَابِ ٱلقَبرِ وَأَعُوذُ بِكَ مِن فِتنَةِ ٱلمَسِيحِ ٱلدَّجَّالِ وَأَعُوذُ بِكَ مِن فِتنَةِ ٱلمَحـيَا وَالمَمَاتِ. أَللَّٰهُمَّ إِنِّىٓ أَعُوذُ بِكَ مِنَ ٱلمَأثَمِ وَالمَغرَمِ",
+        "translit": "Allaahumma innii a'uudzu bika min 'adzaabil-qabr, wa a'uudzu bika min fitnatil-masiihid-dajjaal, wa a'uudzu bika min fitnatil-mahyaa wal-mamaat, Allaahumma innii a'uudzu bika minal-ma'tsami wal-maghram.",
+        "translation": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari azab kubur, aku berlindung kepada-Mu dari fitnah Al-Masih Dajjal, dan aku berlindung kepada-Mu dari fitnah kehidupan dan kematian. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari dosa dan utang. [54]"
+      }
+    ],
+    "sourceLines": [
+      "[54] Al-Bukhari 1/202, Muslim 1/412."
+    ],
+    "type": "doa",
+    "order": 28
+  },
+  {
+    "id": "gerakan-do-a-setelah-tasyahud-akhir-sebelum-salam-3-34",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Setelah Tasyahud Akhir Sebelum Salam (3)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِنِّى ظَلَمتُ نَفسِى ظُلمًا كَثِيرًا وَلَا يَغفِرُ ٱلذُّنُوبَ إِلَّآ أَنتَ فَاغفِر لِى مَغفِرَةً مِّن عِندِكَ وَارحَمنِىٓ إِنَّكَ أَنتَ ٱلغَفُورُ ٱلرَّحِيمُ",
+        "translit": "Allaahumma innii zhalamtu nafsii zhulman katsiiraa, wa laa yaghfirudz-dzunuuba illaa anta, faghfir lii maghfiratam-min 'indik, warhamnii, innaka antal-ghafuurur-rahiim.",
+        "translation": "Ya Allah, sesungguhnya aku telah banyak menzalimi diriku sendiri, dan tiada yang mengampuni dosa selain Engkau. Maka ampunilah aku dengan ampunan dari sisi-Mu, dan sayangilah aku, sesungguhnya Engkau Maha Pengampun lagi Maha Penyayang. [55]"
+      }
+    ],
+    "sourceLines": [
+      "[55] Al-Bukhari 8/168, Muslim 4/2078."
+    ],
+    "type": "doa",
+    "order": 29
+  },
+  {
+    "id": "gerakan-do-a-setelah-tasyahud-akhir-sebelum-salam-4-35",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Setelah Tasyahud Akhir Sebelum Salam (4)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ ٱغفِر لِى مَا قَدَّمتُ وَمَآ أَخَّرتُ وَمَآ أَسرَرتُ وَمَآ أَعلَنتُ وَمَآ أَسرَفتُ وَمَآ أَنتَ أَعلَمُ بِهِ مِنِّىٓ أَنتَ ٱلمُقَدِّمُ وَأَنتَ ٱلمُؤَخِّرُ لَآ إِلَٰهَ إِلَّآ أَنتَ",
+        "translit": "Allaahummaghfir lii maa qaddamtu wa maa akhkhartu, wa maa asrartu wa maa a'lantu, wa maa asraftu, wa maa anta a'lamu bihi minnii, antal-muqaddimu wa antal-mu-akhkhiru laa ilaaha illaa anta.",
+        "translation": "Ya Allah, ampunilah dosaku yang telah lalu dan yang akan datang, yang aku sembunyikan dan yang aku nyatakan, yang berlebihan, dan yang lebih Engkau ketahui daripadaku. Engkaulah Yang Mendahulukan dan Engkaulah Yang Mengakhirkan, tiada sesembahan yang berhak disembah selain Engkau. [56]"
+      }
+    ],
+    "sourceLines": [
+      "[56] Muslim 1/534."
+    ],
+    "type": "doa",
+    "order": 30
+  },
+  {
+    "id": "gerakan-do-a-setelah-tasyahud-akhir-sebelum-salam-5-36",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Setelah Tasyahud Akhir Sebelum Salam (5)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ أَعِنِّى عَلَىٰ ذِكرِكَ وَشُكرِكَ وَحُسنِ عِبَادَتِكَ",
+        "translit": "Allaahumma a'innii 'alaa dzikrika wa syukrika wa husni 'ibaadatik.",
+        "translation": "Ya Allah, tolonglah aku untuk selalu mengingat-Mu, bersyukur kepada-Mu, dan beribadah kepada-Mu dengan baik. [57]"
+      }
+    ],
+    "sourceLines": [
+      "[57] Abu Dawud 2/86, An-Nasa'i 3/53. Lihat juga Al-Albani, Shahih Abu Dawud 1/284."
+    ],
+    "type": "doa",
+    "order": 31
+  },
+  {
+    "id": "gerakan-do-a-setelah-tasyahud-akhir-sebelum-salam-6-37",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Setelah Tasyahud Akhir Sebelum Salam (6)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ بِعِلمِكَ ٱلغَيبَ وَقُدرَتِكَ عَلَىٰ ٱلخَلقِ أَحيِنِى مَا عَلِمتَ ٱلحَيَاةَ خَيرًا لِى وَتَوَفَّنِى إِذَا عَلِمتَ ٱلوَفَاةَ خَيرًا لِى أَللَّٰهُمَّ إِنِّىٓ أَسأَلُكَ خَشيَتَكَ فِى ٱلغَيبِ وَالشَّهَادَةِ",
+        "translit": "Allaahumma bi'ilmikal-ghaiba wa qudratika 'alal-khalqi ahyinii maa 'alimtal-hayaata khairal-lii, wa tawaffanii idzaa 'alimtal-wafaata khairal-lii, Allaahumma innii as-aluka khasy-yataka fil-ghaibi wasy-syahaadah.",
+        "translation": "Ya Allah, dengan ilmu-Mu tentang yang gaib, dan kekuasaan-Mu atas makhluk, hidupkanlah aku selama Engkau tahu bahwa hidup itu lebih baik bagiku, dan matikanlah aku bila Engkau tahu bahwa kematian itu lebih baik bagiku. Ya Allah, sesungguhnya aku memohon kepada-Mu rasa takut kepada-Mu, baik dalam keadaan sembunyi maupun terang-terangan."
+      },
+      {
+        "arabic": "وَأَسأَلُكَ كَلِمَةَ ٱلحَقِّ فِى ٱلرِّضَا وَالغَضَبِ وَأَسأَلُكَ ٱلقَصدَ فِى ٱلغِنَىٰ وَالفَقرِ وَأَسأَلُكَ نَعِيمًا لَا يَنفَدُ وَأَسأَلُكَ قُرَّةَ عَينٍ لَا تَنقَطِعُ وَأَسأَلُكَ ٱلرِّضَا بَعدَ ٱلقَضَآءِ",
+        "translit": "Wa as-aluka kalimatal-haqqi fir-ridhaa wal-ghadhab, wa as-alukal-qashda fil-ghinaa wal-faqr, wa as-aluka na'iiman laa yanfadu, wa as-aluka qurrata 'ainil-laa tanqathi', wa as-alukar-ridhaa ba'dal-qadhaa-i.",
+        "translation": "Aku memohon kepada-Mu perkataan yang benar di saat ridha maupun marah. Aku memohon kepada-Mu sikap sederhana di saat kaya maupun miskin. Aku memohon kepada-Mu kenikmatan yang tidak pernah habis, dan kesejukan hati yang tidak pernah putus."
+      },
+      {
+        "arabic": "وَأَسأَلُكَ بَردَ ٱلعَيشِ بَعدَ ٱلمَوتِ وَأَسأَلُكَ لَذَّةَ ٱلنَّظَرِ إِلَىٰ وَجهِكَ وَالشَّوقَ إِلَىٰ لِقآئِكَ فِى غَيرِ ضَرَّآءَ مُضِرَّةٍ وَلَا فِتنَةٍ مُضِلَّةٍ أَللَّٰهُمَّ زَيِّنَا بِزِينَةِ ٱلإِيمَانِ وَاجعَلنَا هُدَاةً مُهتَدِينَ",
+        "translit": "Wa as-aluka bardal-'aisyi ba'dal-maut, wa as-aluka ladzdzatan-nazhari ilaa wajhika, wasy-syauqa ilaa liqaa-ika fii ghairi dharraa-a mudhirratin wa laa fitnatim-mudhillah, Allaahumma zayyinnaa bizinatil-iimaan, waj'alnaa hudaatam-muhtadiin.",
+        "translation": "Aku memohon kepada-Mu ketenangan hidup setelah kematian, aku memohon kepada-Mu kenikmatan memandang wajah-Mu, dan kerinduan untuk berjumpa dengan-Mu, tanpa ditimpa bahaya yang membahayakan dan tanpa fitnah yang menyesatkan. Ya Allah, hiasilah kami dengan keindahan iman, dan jadikanlah kami pemberi petunjuk yang mendapat petunjuk. [58]"
+      }
+    ],
+    "sourceLines": [
+      "[58] An-Nasa'i 3/54-55, Ahmad 4/364. Lihat juga Al-Albani, Shahih An-Nasa'i 1/281."
+    ],
+    "type": "doa",
+    "order": 32
+  },
+  {
+    "id": "gerakan-do-a-setelah-tasyahud-akhir-sebelum-salam-7-38",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Setelah Tasyahud Akhir Sebelum Salam (7)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِنِّى أَسأَلُكَ يَا أَللَّٰهُ بِأَنَّكَ ٱلوَاحِدُ ٱلأَحَدُ ٱلصَّمَدُ ٱلَّذِى لَم يَلِد وَلَم يُولَد وَلَم يَكُن لَّهُ كُفُوًا أَحَدٌ أَن تَغفِرَ لِى ذُنُوبِى إِنَّكَ أَنتَ ٱلغَفُورُ ٱلرَّحِّيمُ",
+        "translit": "Allaahumma innii as-aluka yaa Allaahu bi-annakal-waahidul-ahadush-shamadul-ladzii lam yalid wa lam yuulad, wa lam yakul-lahu kufuwan ahad, an taghfira lii dzunuubii, innaka antal-ghafuurur-rahiim.",
+        "translation": "Ya Allah, sesungguhnya aku memohon kepada-Mu, ya Allah, dengan (bertawasul) bahwa Engkau Yang Maha Esa, Tempat bergantung segala sesuatu, yang tidak beranak dan tidak diperanakkan, dan tiada satu pun yang setara dengan-Nya, agar Engkau mengampuni dosa-dosaku, sesungguhnya Engkau Maha Pengampun lagi Maha Penyayang. [59]"
+      }
+    ],
+    "sourceLines": [
+      "[59] An-Nasa'i 3/52, Ahmad 4/338. Lihat juga Al-Albani, Shahih An-Nasa'i 1/280 dan Sifat Shalat Nabi, hlm. 204."
+    ],
+    "type": "doa",
+    "order": 33
+  },
+  {
+    "id": "gerakan-do-a-setelah-tasyahud-akhir-sebelum-salam-8-39",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Setelah Tasyahud Akhir Sebelum Salam (8)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِنِّى أَسأَلُكَ بِأَنَّ لَكَ ٱلحَمدَ لَآ إِلَٰهَ إِلَّآ أَنتَ وَحدَكَ لَا شَرِيكَ لَكَ ٱلمَنَّانُ يَا بَدِيعَ ٱلسَّمَاوَاتِ وَالأَرضِ يَا ذَا ٱلجَلَالِ وَالإِكرَامِ يَا حَيُّ يَا قَيُّومُ إِنِّى أَسأَلُكَ ٱلجَنَّةَ وَأَعُوذُ بِكَ مِنَ ٱلنَّارِ",
+        "translit": "Allaahumma innii as-aluka bi-anna lakal-hamda laa ilaaha illaa anta wahdaka laa syariika lakal-mannaan, yaa badii'as-samaawaati wal-ardh, yaa dzal-jalaali wal-ikraam, yaa hayyu yaa qayyuum, innii as-alukal-jannata wa a'uudzu bika minan-naar.",
+        "translation": "Ya Allah, sesungguhnya aku memohon kepada-Mu, dengan (bertawasul bahwa) bagi-Mu segala puji, tiada sesembahan yang berhak disembah selain Engkau semata, tiada sekutu bagi-Mu, Yang Maha Pemberi Karunia, wahai Pencipta langit dan bumi yang tiada bandingannya, wahai Pemilik keagungan dan kemuliaan, wahai Zat Yang Maha Hidup lagi Maha Berdiri Sendiri, sesungguhnya aku memohon surga kepada-Mu dan berlindung kepada-Mu dari neraka. [60]"
+      }
+    ],
+    "sourceLines": [
+      "[60] Abu Dawud 1495, An-Nasa'i 1299, Ibnu Majah 3858, At-Tirmidzi 1344. Lihat juga Al-Albani, Shahih Ibnu Majah 2/329."
+    ],
+    "type": "doa",
+    "order": 34
+  },
+  {
+    "id": "gerakan-do-a-setelah-tasyahud-akhir-sebelum-salam-9-40",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Setelah Tasyahud Akhir Sebelum Salam (9)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِنِّى أَسأَلُكَ بِأَنِّى أَشهَدُ أَنَّكَ أَنتَ ٱللَّهُ لَآ إِلَٰهَ إِلَّآ أَنتَ ٱلأَحَدُ ٱلصَّمَدُ ٱلَّذِى لَم يَلِد وَلَم يُولَد وَلَم يَكُن لَّهُ كُفُوًا أَحَدٌ",
+        "translit": "Allaahumma innii as-aluka bi-annii asy-hadu annaka antallaahu laa ilaaha illaa antal-ahadush-shamadul-ladzii lam yalid wa lam yuulad, wa lam yakul-lahu kufuwan ahad.",
+        "translation": "Ya Allah, sesungguhnya aku memohon kepada-Mu, dengan (bertawasul) bahwa aku bersaksi Engkau adalah Allah, tiada sesembahan yang berhak disembah selain Engkau, Yang Maha Esa, Tempat bergantung segala sesuatu, yang tidak beranak dan tidak diperanakkan, dan tiada satu pun yang setara dengan-Nya. [61]"
+      }
+    ],
+    "sourceLines": [
+      "[61] Abu Dawud 2/62, Ibnu Majah 2/1267, At-Tirmidzi 5/515, Ahmad 5/360. Lihat juga Al-Albani, Shahih Ibnu Majah 2/329 dan Shahih At-Tirmidzi 3/163."
+    ],
+    "type": "doa",
+    "order": 35
+  },
+  {
+    "id": "gerakan-do-a-setelah-tasyahud-akhir-sebelum-salam-10-perlindungan-dari-kekikiran-sifat-pengecut-kepikunan-dan-fitnah-41",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Setelah Tasyahud Akhir Sebelum Salam (10): Perlindungan dari Kekikiran, Sifat Pengecut, Kepikunan, dan Fitnah",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "اللَّهمَّ إنِّي أعوذُ بِكَ منَ البُخلِ وأعوذُ بِكَ منَ الجُبنِ وأعوذُ بِكَ مِنَ أن أُرَدَّ إلى أرذلِ العمرِ وأعوذُ بِكَ مِن فتنةِ الدُّنيا وعذابِ القبرِ",
+        "translit": "Allaahumma innii a'uudzu bika minal-bukhl, wa a'uudzu bika minal-jubn, wa a'uudzu bika min an uradda ilaa ardzalil-'umur, wa a'uudzu bika min fitnatid-dunyaa wa 'adzaabil-qabr.",
+        "translation": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari sifat kikir, aku berlindung kepada-Mu dari sifat pengecut, aku berlindung kepada-Mu dari dikembalikan kepada usia yang sangat renta (pikun), dan aku berlindung kepada-Mu dari fitnah dunia dan azab kubur. [62]"
+      }
+    ],
+    "sourceLines": [
+      "[62] Al-Bukhari, sebagaimana dinukil Al-Asqalani dalam Fathul Bari 6/35."
+    ],
+    "type": "doa",
+    "order": 36
+  },
+  {
+    "id": "gerakan-do-a-setelah-tasyahud-akhir-sebelum-salam-11-memohon-surga-dan-perlindungan-dari-neraka-42",
+    "category": "gerakan",
+    "categoryLabel": "Gerakan Shalat",
+    "title": "Do'a Setelah Tasyahud Akhir Sebelum Salam (11): Memohon Surga dan Perlindungan dari Neraka",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِنِّى أَسأَلُكَ ٱلجَنَّةَ وَأَعُوذُ بِكَ مِنَ ٱلنَّارِ",
+        "translit": "Allaahumma innii as-alukal-jannata wa a'uudzu bika minan-naar.",
+        "translation": "Ya Allah, sesungguhnya aku memohon surga kepada-Mu dan berlindung kepada-Mu dari neraka. [63]"
+      }
+    ],
+    "sourceLines": [
+      "[63] Abu Dawud 792. Lihat juga Al-Albani, Shahih Ibnu Majah 2/328."
+    ],
+    "type": "doa",
+    "order": 37
+  },
+  {
+    "id": "sujud-tilawah-definisi",
+    "category": "sujud-tilawah",
+    "categoryLabel": "Sujud Tilawah",
+    "title": "Definisi Sujud Tilawah",
+    "type": "info",
+    "content": [
+      "Sujud tilawah adalah sujud yang dilakukan seorang muslim ketika membaca atau mendengar bacaan ayat sajdah, yaitu ayat-ayat tertentu di dalam Al-Qur'an yang mengandung perintah atau anjuran untuk bersujud kepada Allah ⁧ﷻ⁩. Sujud ini merupakan bentuk ketundukan dan pengagungan hamba kepada Allah ketika mendengar ayat-ayat tersebut, dan jumlah ayat sajdah dalam Al-Qur'an — menurut pendapat yang masyhur di kalangan ulama — berkisar antara 14 hingga 15 tempat, tersebar di berbagai surah."
+    ],
+    "order": 1,
+    "sourceLines": []
+  },
+  {
+    "id": "sujud-tilawah-hukum",
+    "category": "sujud-tilawah",
+    "categoryLabel": "Sujud Tilawah",
+    "title": "Hukum dan Ketentuan",
+    "type": "info",
+    "content": [
+      "Mayoritas ulama (jumhur) berpendapat bahwa sujud tilawah hukumnya sunnah muakkad (sangat dianjurkan), bukan wajib. Hal ini didasarkan pada riwayat bahwa Nabi ⁧ﷺ⁩ pernah membaca ayat sajdah di hadapan para sahabat, namun sebagian dari mereka tidak melakukan sujud, dan beliau tidak mengingkarinya. Adapun madzhab Hanafi berpendapat sujud tilawah hukumnya wajib bagi orang yang membaca maupun yang sengaja mendengarkan ayat sajdah tersebut.",
+      "Mengenai syarat pelaksanaannya, sebagian ulama mensyaratkan hal-hal sebagaimana syarat shalat, yaitu suci dari hadats dan najis, menutup aurat, serta menghadap kiblat — karena sujud tilawah termasuk bagian dari ibadah shalat. Sementara sebagian ulama lain berpendapat sujud tilawah yang dilakukan di luar shalat lebih longgar ketentuannya dan boleh dilakukan tanpa berwudhu terlebih dahulu, berdasarkan beberapa riwayat dari sebagian sahabat. Karena adanya perbedaan pendapat ini, sikap yang lebih berhati-hati (ihtiyath) adalah tetap berada dalam keadaan suci ketika hendak melakukan sujud tilawah."
+    ],
+    "order": 2,
+    "sourceLines": []
+  },
+  {
+    "id": "sujud-tilawah-tatacara-luar",
+    "category": "sujud-tilawah",
+    "categoryLabel": "Sujud Tilawah",
+    "title": "Tata Cara di Luar Shalat",
+    "type": "info",
+    "content": [
+      "Ketika sampai pada ayat sajdah saat membaca atau menyimak bacaan Al-Qur'an, disunnahkan untuk bertakbir (mengucapkan 'Allaahu akbar') sambil turun menuju posisi sujud, tanpa didahului takbiratul ihram.",
+      "Bersujud satu kali sebagaimana sujud dalam shalat, yaitu meletakkan dahi, kedua telapak tangan, kedua lutut, dan ujung jari-jari kaki ke tempat sujud, kemudian membaca do'a sujud tilawah sebagaimana disebutkan pada bagian bacaan di bawah.",
+      "Setelah itu, bangkit dari sujud tanpa duduk tasyahud dan tanpa salam, karena sujud tilawah di luar shalat bukan merupakan rangkaian shalat yang utuh, lalu dapat melanjutkan bacaan Al-Qur'an seperti semula."
+    ],
+    "order": 3,
+    "sourceLines": []
+  },
+  {
+    "id": "sujud-tilawah-tatacara-dalam",
+    "category": "sujud-tilawah",
+    "categoryLabel": "Sujud Tilawah",
+    "title": "Tata Cara di Dalam Shalat",
+    "type": "info",
+    "content": [
+      "Ketika imam, makmum yang shalat sendirian (munfarid), atau ketika membaca sendiri dalam shalat sampai pada ayat sajdah, maka langsung bertakbir dan turun sujud satu kali — tanpa perlu ruku' terlebih dahulu — kemudian membaca do'a sujud tilawah.",
+      "Setelah sujud, bertakbir kembali untuk bangkit berdiri, lalu melanjutkan bacaan surah hingga selesai, kemudian meneruskan rangkaian shalat seperti biasa (ruku', i'tidal, dan seterusnya).",
+      "Bagi makmum, ketentuannya mengikuti imam: apabila imam melakukan sujud tilawah maka makmum wajib mengikutinya, dan apabila imam tidak melakukannya (misalnya karena membaca ayat sajdah dalam shalat sirriyah/pelan tanpa disadari makmum) maka makmum tidak dianjurkan sujud sendirian.",
+      "Sujud tilawah yang dilakukan di dalam shalat tidak menambah atau mengurangi jumlah rakaat shalat yang sedang dikerjakan."
+    ],
+    "order": 4,
+    "sourceLines": []
+  },
+  {
+    "id": "gerakan-bacaan-sujud-tilawah-1-25",
+    "category": "sujud-tilawah",
+    "categoryLabel": "Sujud Tilawah",
+    "title": "Bacaan Sujud Tilawah (1)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "سَجَدَ وَجهِىَ لِلَّذِى خَلَقَهُ وَشَقَّ سَمعَهُ وَبَصَرَهُ بِحَولِهِ وَقُوَّتِهِ فَتَبَارَكَ ٱللَّهُ أَحسَنُ ٱلخَالِقِينَ",
+        "translit": "Sajada wajhiya lilladzii khalaqahu wa syaqqa sam'ahu wa basharahu bihaulihi wa quwwatih, fatabaarakallaahu ahsanul-khaaliqiin.",
+        "translation": "Wajahku bersujud kepada Zat yang menciptakannya, membukakan pendengaran dan penglihatannya, dengan daya dan kekuatan-Nya. Maha Berkah Allah, sebaik-baik Pencipta. [64]"
+      }
+    ],
+    "sourceLines": [
+      "[64] At-Tirmidzi 2/474, Ahmad 6/30, Al-Hakim."
+    ],
+    "type": "doa",
+    "order": 5
+  },
+  {
+    "id": "gerakan-bacaan-sujud-tilawah-2-26",
+    "category": "sujud-tilawah",
+    "categoryLabel": "Sujud Tilawah",
+    "title": "Bacaan Sujud Tilawah (2)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ ٱكتُب لِى بِهَا عِندَكَ أَجرًا وَضَع عَنِّى بِهَا وِزرًا وَاجعَلهَا لِى عِندَكَ ذُخرًا وَتَقَبَّلهَا مِنِّى كَمَا تَقَبَّلتَهَا مِن عَبدِكَ دَاوُدَ",
+        "translit": "Allaahummaktub lii bihaa 'indaka ajraa, wa dha' 'annii bihaa wizraa, waj'alhaa lii 'indaka dzukhraa, wa taqabbalhaa minnii kamaa taqabbaltahaa min 'abdika Daawuud.",
+        "translation": "Ya Allah, catatlah untukku pahala di sisi-Mu karena sujud ini, hapuskanlah dosaku karenanya, jadikanlah ia simpanan pahala bagiku di sisi-Mu, dan terimalah ia dariku sebagaimana Engkau menerimanya dari hamba-Mu, Dawud. [65]"
+      }
+    ],
+    "sourceLines": [
+      "[65] At-Tirmidzi 2/473, Al-Hakim, dinilai shahih olehnya dan disepakati Adz-Dzahabi 1/219."
+    ],
+    "type": "doa",
+    "order": 6
+  },
+  {
+    "id": "salam-dzikir-dan-do-a-setelah-salam-1-43",
+    "category": "salam",
+    "categoryLabel": "Setelah Salam",
+    "title": "Dzikir dan Do'a Setelah Salam (1)",
+    "note": "Diucapkan tiga kali:",
+    "parts": [
+      {
+        "arabic": "أَستَغفِرُ ٱللَّهَ",
+        "translit": "Astaghfirullaah.",
+        "translation": "Aku memohon ampun kepada Allah."
+      },
+      {
+        "arabic": "أَللَّٰهُمَّ أَنتَ ٱلسَّلَامُ وَمِنكَ ٱلسَّلَامُ تَبَارَكتَ يَا ذَا ٱلجَلَالِ وَالإِكرَامِ",
+        "translit": "Allaahumma antas-salaamu wa minkas-salaam, tabaarakta yaa dzal-jalaali wal-ikraam.",
+        "translation": "Ya Allah, Engkaulah As-Salam (Sumber Keselamatan), dan dari-Mu keselamatan itu datang. Maha Berkah Engkau, wahai Pemilik keagungan dan kemuliaan. [66]"
+      }
+    ],
+    "sourceLines": [
+      "[66] Muslim 1/414."
+    ],
+    "type": "doa",
+    "order": 1
+  },
+  {
+    "id": "salam-dzikir-dan-do-a-setelah-salam-2-44",
+    "category": "salam",
+    "categoryLabel": "Setelah Salam",
+    "title": "Dzikir dan Do'a Setelah Salam (2)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "لَآ إِلَٰهَ إِلَّا ٱللَّهُ وَحدَهُ لَا شَرِيكَ لَهُ لَهُ ٱلمُلكُ وَلَهُ ٱلحَمدُ وَهُوَ عَلَىٰ كُلِّ شَيءٍ قَدِيرٌ",
+        "translit": "Laa ilaaha illallaahu wahdahu laa syariika lah, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli syai-in qadiir.",
+        "translation": "Tiada sesembahan yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan bagi-Nya segala puji, dan Dia Mahakuasa atas segala sesuatu."
+      },
+      {
+        "arabic": "أَللَّٰهُمَّ لَا مَانِعَ لِمَا أَعطَيتَ وَلَا مُعطِىَ لِمَا مَنَعتَ وَلَا يَنفَعُ ذَا ٱلجَدِّ مِنكَ ٱلجَدُّ",
+        "translit": "Allaahumma laa maani'a limaa a'thaita, wa laa mu'thiya limaa mana'ta, wa laa yanfa'u dzal-jaddi minkal-jadd.",
+        "translation": "Ya Allah, tiada yang dapat mencegah apa yang Engkau berikan, tiada yang dapat memberi apa yang Engkau cegah, dan kekayaan seseorang tidak bermanfaat baginya untuk (menyelamatkannya) dari-Mu. [67]"
+      }
+    ],
+    "sourceLines": [
+      "[67] Al-Bukhari 1/255, Muslim 1/414."
+    ],
+    "type": "doa",
+    "order": 2
+  },
+  {
+    "id": "salam-dzikir-dan-do-a-setelah-salam-3-45",
+    "category": "salam",
+    "categoryLabel": "Setelah Salam",
+    "title": "Dzikir dan Do'a Setelah Salam (3)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "لَآ إِلَٰهَ إِلَّا ٱللَّهُ وَحدَهُ لَا شَرِيكَ لَهُ لَهُ ٱلمُلكُ وَلَهُ ٱلحَمدُ وَهُوَ عَلَىٰ كُلِّ شَيءٍ قَدِيرٌ لَا حَولَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ لَآ إِلَٰهَ إِلَّا ٱللَّهُ وَلَا نَعبُدُ إِلَّآ إِيَّاهُ لَهُ ٱلنِّعمَةُ وَلَهُ ٱلفَضلُ وَلَهُ ٱلثَّنَآءُ ٱلحَسَنُ لَآ إِلَٰهَ إِلَّا ٱللَّهُ مُخلِصِينَ لَهُ ٱلدِّينَ وَلَو كَرِهَ ٱلكَافِرُونَ",
+        "translit": "Laa ilaaha illallaahu wahdahu laa syariika lah, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli syai-in qadiir, laa haula wa laa quwwata illaa billaah, laa ilaaha illallaah, wa laa na'budu illaa iyyaah, lahun-ni'matu wa lahul-fadhlu wa lahuts-tsanaa-ul-hasan, laa ilaaha illallaahu mukhlishiina lahud-diina wa lau karihal-kaafiruun.",
+        "translation": "Tiada sesembahan yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan bagi-Nya segala puji, dan Dia Mahakuasa atas segala sesuatu. Tiada daya dan tiada kekuatan kecuali dengan (pertolongan) Allah. Tiada sesembahan yang berhak disembah selain Allah, dan kami tidak beribadah kecuali kepada-Nya. Bagi-Nya nikmat, bagi-Nya karunia, dan bagi-Nya pujian yang baik. Tiada sesembahan yang berhak disembah selain Allah, kami mengikhlaskan agama hanya untuk-Nya, sekalipun orang-orang kafir membencinya. [68]"
+      }
+    ],
+    "sourceLines": [
+      "[68] Muslim 1/415."
+    ],
+    "type": "doa",
+    "order": 3
+  },
+  {
+    "id": "salam-dzikir-dan-do-a-setelah-salam-4-tasbih-tahmid-dan-takbir-penghapus-dosa-46",
+    "category": "salam",
+    "categoryLabel": "Setelah Salam",
+    "title": "Dzikir dan Do'a Setelah Salam (4): Tasbih, Tahmid, dan Takbir Penghapus Dosa",
+    "note": "Dibaca masing-masing tiga puluh tiga kali:",
+    "parts": [
+      {
+        "arabic": "سُبحَانَ ٱللَّهِ وَالحَمدُ لِلَّهِ وَاللَّهُ أَكبَرُ",
+        "translit": "Subhaanallaah, wal-hamdu lillaah, wallaahu akbar.",
+        "translation": "Maha Suci Allah, segala puji bagi Allah, dan Allah Maha Besar."
+      },
+      {
+        "arabic": "لَآ إِلَٰهَ إِلَّا ٱللَّهُ وَحدَهُ لَا شَرِيكَ لَهُ لَهُ ٱلمُلكُ وَلَهُ ٱلحَمدُ وَهُوَ عَلَىٰ كُلِّ شَيءٍ قَدِيرٌ",
+        "translit": "Laa ilaaha illallaahu wahdahu laa syariika lah, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli syai-in qadiir.",
+        "translation": "Tiada sesembahan yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan bagi-Nya segala puji, dan Dia Mahakuasa atas segala sesuatu. [69]"
+      }
+    ],
+    "sourceLines": [
+      "[69] Muslim 1/418."
+    ],
+    "type": "doa",
+    "order": 4
+  },
+  {
+    "id": "salam-tiga-surah-terakhir",
+    "category": "salam",
+    "categoryLabel": "Setelah Salam",
+    "title": "Dzikir dan Do'a Setelah Salam (5): Tiga Surah Terakhir Al-Qur'an (Al-Ikhlas, Al-Falaq, An-Naas)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        "translit": "",
+        "translation": ""
+      },
+      {
+        "arabic": "قُل هُوَ ٱللَّهُ أَحَدٌ‌ ﴿١﴾ أَللَّٰهُ ٱلصَّمَدُ‌ ﴿٢﴾ لَم يَلِد وَلَم يُولَد ﴿٣﴾ وَلَم يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾",
+        "translit": "Bismillaahir-rahmaanir-rahiim. Qul huwallaahu ahad. Allaahush-shamad. Lam yalid wa lam yuulad. Wa lam yakul-lahuu kufuwan ahad.",
+        "translation": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: 'Dialah Allah, Yang Maha Esa. Allah adalah Rabb yang bergantung kepada-Nya segala sesuatu. Dia tidak beranak dan tidak pula diperanakkan, dan tidak ada sesuatu pun yang setara dengan-Nya.'"
+      },
+      {
+        "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        "translit": "",
+        "translation": ""
+      },
+      {
+        "arabic": "قُل أَعُوذُ بِرَبِّ ٱلفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
+        "translit": "Bismillaahir-rahmaanir-rahiim. Qul a'uudzu birabbil-falaq. Min syarri maa khalaq. Wa min syarri ghaasiqin idzaa waqab. Wa min syarrin-naffaatsaati fil-'uqad. Wa min syarri haasidin idzaa hasad.",
+        "translation": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: 'Aku berlindung kepada Rabb Yang menguasai subuh, dari kejahatan makhluk yang Dia ciptakan, dari kejahatan malam apabila telah gelap gulita, dari kejahatan para peniup pada buhul-buhul (sihir), dan dari kejahatan orang yang dengki apabila ia dengki.'"
+      },
+      {
+        "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        "translit": "",
+        "translation": ""
+      },
+      {
+        "arabic": "قُل أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾ مَلِكِ ٱلنَّاسِ ﴿٢﴾ إِلَٰهِ ٱلنَّاسِ ﴿٣﴾ مِن شَرِّ ٱلوَسوَاسِ ٱلخَـنَّاسِ ﴿٤﴾ ٱلَّذِى يُوَسوِسُ فِى صُدُورِ ٱلنَّاسِ ﴿٥﴾ مِنَ ٱلجِنَّةِ وَالنَّاسِ ﴿٦﴾",
+        "translit": "Bismillaahir-rahmaanir-rahiim. Qul a'uudzu birabbin-naas. Malikin-naas. Ilaahin-naas. Min syarril-waswaasil-khannaas. Alladzii yuwaswisu fii shuduurin-naas. Minal-jinnati wan-naas.",
+        "translation": "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: 'Aku berlindung kepada Rabb (yang memelihara dan menguasai) manusia, Raja manusia, sesembahan manusia, dari kejahatan (bisikan) setan yang bersembunyi, yang membisikkan (kejahatan) ke dalam dada manusia, dari (golongan) jin dan manusia.' [70]"
+      }
+    ],
+    "sourceLines": [
+      "[70] Abu Dawud 2/86, An-Nasa'i 3/68. Lihat juga Al-Albani, Shahih At-Tirmidzi 2/8."
+    ],
+    "type": "doa",
+    "order": 5
+  },
+  {
+    "id": "salam-dzikir-dan-do-a-setelah-salam-6-ayat-kursi-qs-al-baqarah-255-50",
+    "category": "salam",
+    "categoryLabel": "Setelah Salam",
+    "title": "Dzikir dan Do'a Setelah Salam (6): Ayat Kursi (QS. Al-Baqarah: 255)",
+    "note": "Barangsiapa membaca Ayat Kursi setelah setiap shalat wajib, tidak ada yang menghalanginya masuk surga kecuali kematian.",
+    "parts": [
+      {
+        "arabic": "اللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلحَـىُّ ٱلقَيُّومُ لَا تَأخُذُهُ سِنَةٞ وَلَا نَومٞ لَهُ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلأَرضِ مَن ذَا ٱلَّذِى يَشفَعُ عِندَهُٓ إِلَّا بِإِذنِهِ يَعلَمُ مَا بَينَ أَيدِيهِم وَمَا خَلفَهُم وَلَا يُحِيطُونَ بِشَىءٍ مِّن عِلمِهِٓ إِلَّا بِمَا شَآءَ وَسِعَ كُرسِيُّهُ ٱلسَّمَٰوَٰتِ وَالأَرضَ وَلَا يَـــُٔودُهُ حِفظُهُمَا وَهُوَ ٱلعَلِىُّ ٱلعَظِيمُ",
+        "translit": "Allaahu laa ilaaha illaa huwal-hayyul-qayyuum, laa ta'khudzuhuu sinatuw-wa laa naum, lahuu maa fis-samaawaati wa maa fil-ardh, man dzal-ladzii yasyfa'u 'indahuu illaa bi-idznih, ya'lamu maa baina aidiihim wa maa khalfahum, wa laa yuhiithuuna bisyai-im-min 'ilmihii illaa bimaa syaa, wasi'a kursiyyuhus-samaawaati wal-ardh, wa laa ya-uuduhuu hifzhuhumaa, wa huwal-'aliyyul-'azhiim.",
+        "translation": "Allah, tiada sesembahan yang berhak disembah selain Dia, Yang Maha Hidup, Yang terus-menerus mengurus (makhluk-Nya). Dia tidak mengantuk dan tidak pula tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi. Tiada yang dapat memberi syafaat di sisi-Nya kecuali dengan izin-Nya. Dia mengetahui apa yang di hadapan mereka dan apa yang di belakang mereka, dan mereka tidak mengetahui sesuatu pun dari ilmu-Nya kecuali apa yang Dia kehendaki. Kursi-Nya meliputi langit dan bumi, dan Dia tidak merasa berat memelihara keduanya. Dan Dialah Yang Maha Tinggi lagi Maha Besar. [71]"
+      }
+    ],
+    "sourceLines": [
+      "[71] An-Nasa'i, Amalul Yaum wal Lailah (no. 100), Ibnu As-Sunni (no. 121). Lihat juga Al-Albani, Shahihul Jaami'ish Shaghir 5/339 dan Silsilatul Ahadits Ash-Shahihah 2/697 (no. 972)."
+    ],
+    "type": "doa",
+    "order": 6
+  },
+  {
+    "id": "salam-dzikir-dan-do-a-setelah-salam-7-51",
+    "category": "salam",
+    "categoryLabel": "Setelah Salam",
+    "title": "Dzikir dan Do'a Setelah Salam (7)",
+    "note": "Dibaca sepuluh kali setelah shalat Maghrib dan Subuh:",
+    "parts": [
+      {
+        "arabic": "لَآ إِلَٰهَ إِلَّا ٱللَّهُ وَحدَهُ لَا شَرِيكَ لَهُ لَهُ ٱلمُلكُ وَلَهُ ٱلحَمدُ يُحيِى وَيُمِيتُ وَهُوَ عَلَىٰ كُلِّ شَيءٍ قَدِيرٌ",
+        "translit": "Laa ilaaha illallaahu wahdahu laa syariika lah, lahul-mulku wa lahul-hamd, yuhyii wa yumiit, wa huwa 'alaa kulli syai-in qadiir.",
+        "translation": "Tiada sesembahan yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan bagi-Nya segala puji. Dia menghidupkan dan mematikan, dan Dia Mahakuasa atas segala sesuatu. [72]"
+      }
+    ],
+    "sourceLines": [
+      "[72] At-Tirmidzi 5/515, Ahmad 4/227. Lihat pengecekan sanadnya dalam Zaadul Ma'ad karya Ibnul Qayyim Al-Jauziyyah 1/300."
+    ],
+    "type": "doa",
+    "order": 7
+  },
+  {
+    "id": "salam-dzikir-dan-do-a-setelah-salam-8-memohon-ilmu-yang-bermanfaat-rezeki-yang-baik-dan-amal-yang-diterima-52",
+    "category": "salam",
+    "categoryLabel": "Setelah Salam",
+    "title": "Dzikir dan Do'a Setelah Salam (8): Memohon Ilmu yang Bermanfaat, Rezeki yang Baik, dan Amal yang Diterima",
+    "note": "Dibaca dalam bahasa Arab setelah shalat Subuh:",
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِنِّى أَسأَلُكَ عِلمًا نَافِعًا وَرِزقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
+        "translit": "Allaahumma innii as-aluka 'ilman naafi'aa, wa rizqan thayyibaa, wa 'amalam-mutaqabbalaa.",
+        "translation": "Ya Allah, sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima. [73]"
+      }
+    ],
+    "sourceLines": [
+      "[73] Ibnu Majah dan lainnya. Lihat Al-Albani, Shahih Ibnu Majah 1/152 dan Majma'uz-Zawaid 10/111."
+    ],
+    "type": "doa",
+    "order": 8
+  },
+  {
+    "id": "istikharah-do-a-istikharah-memohon-petunjuk-dalam-mengambil-keputusan-53",
+    "category": "istikharah",
+    "categoryLabel": "Shalat Istikharah",
+    "title": "Do'a Istikharah (Memohon Petunjuk dalam Mengambil Keputusan)",
+    "note": "Beliau bersabda: 'Jika salah seorang dari kalian hendak melakukan suatu urusan, hendaklah ia shalat sunnah dua rakaat, lalu berdo'a:'",
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِنِّى أَستَخِيرُكَ بِعِلمِكَ وَأَستَقدِرُكَ بِقُدرَتِكَ وَأَسأَلُكَ مِن فَضلِكَ ٱلعَظِيمِ فَإِنَّكَ تَقدِرُ وَلَا أَقدِرُ وَتَعلَمُ وَلَا أَعلَمُ وَأَنتَ عَلَّامُ ٱلغُيُوبِ",
+        "translit": "Allaahumma innii astakhiiruka bi'ilmik, wa astaqdiruka biqudratik, wa as-aluka min fadhlikal-'azhiim, fa-innaka taqdiru wa laa aqdir, wa ta'lamu wa laa a'lam, wa anta 'allaamul-ghuyuub.",
+        "translation": "Ya Allah, sesungguhnya aku memohon pilihan yang terbaik kepada-Mu dengan ilmu-Mu, aku memohon kemampuan kepada-Mu dengan kekuasaan-Mu, dan aku memohon kepada-Mu sebagian dari karunia-Mu yang agung. Sesungguhnya Engkau Mahakuasa sedangkan aku tidak mampu, Engkau Maha Mengetahui sedangkan aku tidak mengetahui, dan Engkaulah Yang Maha Mengetahui perkara yang gaib."
+      },
+      {
+        "arabic": "أَللَّٰهُمَّ إِن كُنتَ تَعلَمُ أَنَّ هَٰذَا ٱلأَمرَ (وَيُسَمِّى حَاجَتَهُ) خَيرٌ لِى فِى دِينِى وَمَعَاشِى وَعَاقِبَةِ أَمرِى فَاقدُرهُ لِى وَيَسِّرهُ لِى ثُمَّ بَارِك لِى فِيهِ",
+        "translit": "Allaahumma in kunta ta'lamu anna haadzal-amra ---lalu sebutkan hajatnya--- khairul-lii fii diinii wa ma'aasyii wa 'aaqibati amrii, faqdurhu lii wa yassirhu lii, tsumma baarik lii fiih.",
+        "translation": "Ya Allah, jika Engkau mengetahui bahwa perkara ini ---lalu sebutkan perkara yang dimaksud--- baik bagiku dalam agamaku, kehidupanku, dan akibat urusanku, maka takdirkanlah untukku, mudahkanlah bagiku, kemudian berkahilah aku di dalamnya."
+      },
+      {
+        "arabic": "وَإِن كُنتَ تَعلَمُ أَنَّ هَٰذَا ٱلأَمرَ شَرٌّ لِى فِى دِينِى وَمَعَاشِى وَعَاقِبَةِ أَمرِى فَاصرِفهُ عَنِّى وَاصرِفنِى عَنهُ وَاقدُر لِىَ ٱلخَيرَ حَيثُ كَانَ ثُمَّ أَرضِنِى بِهِ",
+        "translit": "Wa in kunta ta'lamu anna haadzal-amra syarrul-lii fii diinii wa ma'aasyii wa 'aaqibati amrii, fashrifhu 'annii washrifnii 'anhu, waqdur liyal-khaira haitsu kaan, tsumma ardhinii bih.",
+        "translation": "Dan jika Engkau mengetahui bahwa perkara ini buruk bagiku dalam agamaku, kehidupanku, dan akibat urusanku, maka jauhkanlah ia dariku dan jauhkanlah aku darinya, dan takdirkanlah untukku kebaikan di mana pun itu berada, kemudian jadikanlah aku ridha dengannya."
+      },
+      {
+        "arabic": "وَشَاوِرهُم فِى ٱلأَمرِ فَإِذَا عَزَمتَ فَتَوَكَّل عَلَى ٱللَّهِ",
+        "translit": "Wa syaawirhum fil-amr, fa-idzaa 'azamta fatawakkal 'alallaah.",
+        "translation": "'...dan bermusyawarahlah dengan mereka dalam urusan itu. Kemudian apabila engkau telah membulatkan tekad, maka bertawakallah kepada Allah...' (QS. Ali 'Imran: 159) [74]"
+      }
+    ],
+    "sourceLines": [
+      "[74] Al-Bukhari 1162, 6382, 7390. Ayat: Surah Ali 'Imran ayat 159."
+    ],
+    "type": "doa",
+    "order": 1
+  },
+  {
+    "id": "witir-do-a-qunut-dalam-shalat-witir-1-54",
+    "category": "witir",
+    "categoryLabel": "Shalat Witir",
+    "title": "Do'a Qunut dalam Shalat Witir (1)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ ٱهدِنِى فِيمَن هَدَيتَ وَعَافِنِى فِيمَن عَافَيتَ وَتَوَلَّنِى فِيمَن تَوَلَّيتَ وَبَارِك لِى فِيمَا أَعطَيتَ وَقِنِى شَرَّ مَا قَضَيتَ فَإِنَّكَ تَقضِى وَلَا يُقضَىٰ عَلَيكَ إِنَّهُ لَا يَذِلُّ مَن وَالَيتَ (وَلَا يَعِزُّ مَن عَادَيتَ) تَبَارَكتَ رَبَّنا وَتَعَالَيتَ",
+        "translit": "Allaahummahdinii fiiman hadait, wa 'aafinii fiiman 'aafait, wa tawallanii fiiman tawallait, wa baarik lii fiimaa a'thait, wa qinii syarra maa qadhait, fa-innaka taqdhii wa laa yuqdhaa 'alaik, innahu laa yadzillu maw-waalait, [wa laa ya'izzu man 'aadait], tabaarakta rabbanaa wa ta'aalait.",
+        "translation": "Ya Allah, berilah aku petunjuk sebagaimana orang-orang yang telah Engkau beri petunjuk. Berilah aku kesehatan sebagaimana orang-orang yang telah Engkau beri kesehatan. Uruslah aku sebagaimana orang-orang yang telah Engkau urus. Berkahilah aku pada apa yang telah Engkau berikan. Lindungilah aku dari keburukan apa yang telah Engkau tetapkan. Sesungguhnya Engkaulah yang menetapkan dan tidak ada yang menetapkan atas-Mu. Sesungguhnya tidak akan hina orang yang Engkau tolong, [dan tidak akan mulia orang yang Engkau musuhi]. Maha Berkah Engkau, wahai Rabb kami, dan Maha Tinggi Engkau. [75]"
+      }
+    ],
+    "sourceLines": [
+      "[75] Abu Dawud, Ibnu Majah, An-Nasa'i, At-Tirmidzi, Ahmad, Ad-Darimi, Al-Hakim, Al-Baihaqi. Lihat juga Al-Albani, Shahih At-Tirmidzi 1/144, Shahih Ibnu Majah 1/194, dan Irwaul Ghalil 2/172."
+    ],
+    "type": "doa",
+    "order": 1
+  },
+  {
+    "id": "witir-do-a-qunut-dalam-shalat-witir-2-55",
+    "category": "witir",
+    "categoryLabel": "Shalat Witir",
+    "title": "Do'a Qunut dalam Shalat Witir (2)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِنِّىٓ أَعُوذُ بِرِضَاكَ مِن سَخَطِكَ وَبِمُعَافَاتِكَ مِن عُقُوبَتِكَ وَأَعُوذُ بِكَ مِنكَ لَآ أُحصِى ثَنَآءً عَلَيكَ أَنتَ كَمَآ أَثنَيتَ عَلَىٰ نَفسِكَ",
+        "translit": "Allaahumma innii a'uudzu biridhaaka min sakhathik, wa bimu'aafaatika min 'uquubatik, wa a'uudzu bika mink, laa uhshii tsanaa-an 'alaik, anta kamaa atsnaita 'alaa nafsik.",
+        "translation": "Ya Allah, sesungguhnya aku berlindung dengan keridhaan-Mu dari kemurkaan-Mu, dan dengan ampunan-Mu dari siksaan-Mu. Aku berlindung kepada-Mu dari (siksaan)-Mu. Aku tidak sanggup menghitung pujian atas-Mu, Engkau adalah sebagaimana Engkau memuji diri-Mu sendiri. [76]"
+      }
+    ],
+    "sourceLines": [
+      "[76] Abu Dawud, Ibnu Majah, An-Nasa'i, At-Tirmidzi, Ahmad. Lihat Al-Albani, Shahih At-Tirmidzi 3/180, Shahih Ibnu Majah 1/194, dan Irwaul Ghalil 2/175."
+    ],
+    "type": "doa",
+    "order": 2
+  },
+  {
+    "id": "witir-do-a-qunut-dalam-shalat-witir-3-56",
+    "category": "witir",
+    "categoryLabel": "Shalat Witir",
+    "title": "Do'a Qunut dalam Shalat Witir (3)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِيَّاكَ نَعبُدُ وَلَكَ نُصَلِّى وَنَسجُدُ وَإِلَيكَ نَسعَىٰ وَنَحفِدُ نَرجُو رَحمَتَكَ وَنَخشَىٰ عَذَابَكَ إِنَّ عَذَابَكَ بِالكَافِرِينَ مُلحَقٌ أَللَّٰهُمَّ إِنَّا نَستَعِينُكَ وَنَستَغفِرُكَ وَنُثنِى عَلَيكَ ٱلخَيرَ وَلَا نَكفُرُكَ وَنُؤمِنُ بِكَ وَنَخضَعُ لَكَ وَنَخلَعُ مَن يَّكفرُكَ",
+        "translit": "Allaahumma iyyaaka na'budu, wa laka nushallii wa nasjud, wa ilaika nas'aa wa nahfid, narjuu rahmataka wa nakhsyaa 'adzaabak, inna 'adzaabaka bil-kaafiriina mulhaq, Allaahumma innaa nasta'iinuka wa nastaghfiruka, wa nutsnii 'alaikal-khair, wa laa nakfuruk, wa nu'minu bik, wa nakhdha'u lak, wa nakhla'u may-yakfuruk.",
+        "translation": "Ya Allah, hanya kepada-Mu kami beribadah, hanya kepada-Mu kami shalat dan bersujud, dan hanya kepada-Mu kami berusaha dan bersegera (dalam ketaatan). Kami mengharap rahmat-Mu dan takut akan azab-Mu. Sesungguhnya azab-Mu pasti akan menimpa orang-orang kafir. Ya Allah, sesungguhnya kami memohon pertolongan-Mu, memohon ampunan-Mu, dan memuji-Mu dengan sebaik-baik pujian. Kami tidak akan mengingkari-Mu, kami beriman kepada-Mu, kami tunduk kepada-Mu, dan kami berlepas diri dari orang yang mengingkari-Mu. [77]"
+      }
+    ],
+    "sourceLines": [
+      "[77] Al-Baihaqi menilai sanadnya shahih dalam As-Sunan Al-Kubra. Al-Albani dalam Irwaul Ghalil 2/170 menyatakan sanadnya shahih sebagai perkataan Umar bin Khattab."
+    ],
+    "type": "doa",
+    "order": 3
+  },
+  {
+    "id": "witir-bacaan-setelah-salam-shalat-witir-57",
+    "category": "witir",
+    "categoryLabel": "Shalat Witir",
+    "title": "Bacaan Setelah Salam Shalat Witir",
+    "note": "Setelah salam shalat Witir, Rasulullah* ⁧ﷺ⁩ *membaca:",
+    "parts": [
+      {
+        "arabic": "سُبحَانَ ٱلمَلِكِ ٱلقُدُّوسِ",
+        "translit": "Subhaanal-malikil-quddus.",
+        "translation": "Maha Suci Sang Raja, Yang Maha Kudus. (dibaca tiga kali) [78]"
+      },
+      {
+        "arabic": "رَبِّ ٱلمَلَائِكَةِ وَالرُّوحِ",
+        "translit": "Rabbil-malaa-ikati war-ruuh.",
+        "translation": "Rabb (Pemilik) para malaikat dan ruh (Jibril). [79]"
+      }
+    ],
+    "sourceLines": [
+      "[78] An-Nasa'i 3/244, Ad-Daraquthni, dan lainnya. Tambahan terakhir dari riwayat Ad-Daraquthni 2/31 dengan sanad yang shahih. Lihat pentahkikan Zaadul Ma'ad oleh Syu'aib Al-Arna'uth dan Abdul Qadir Al-Arna'uth 1/337.",
+      "[79] Abu Dawud 2/87. Lihat juga Al-Albani, Shahih Ibnu Majah 2/335."
+    ],
+    "type": "doa",
+    "order": 4
+  },
+  {
+    "id": "jenazah-do-a-untuk-jenazah-dalam-shalat-jenazah-1-58",
+    "category": "jenazah",
+    "categoryLabel": "Shalat Jenazah",
+    "title": "Do'a untuk Jenazah dalam Shalat Jenazah (1)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ ٱغفِر لَهُ وَارحَمهُ وَعَافِهِ وَاعفُ عَنهُ وَأَكرِم نُزُلَهُ وَوَسِّع مُدخَلَهُ وَاغسِلهُ بِالمَآءِ وَالثَّلجِ وَالبَرَدِ وَنَقِّهِ مِنَ ٱلخَطَايَا كَمَا نَقَّيتَ ٱلثَّوبَ ٱلأَبيَضَ مِنَ ٱلدَّنَسِ وَأَبدِلهُ دَارًا خَيرًا مِّن دَارِهِ وَأَهلًا خَيرًا مِّن أَهلِهِ وَزَوجًا خَيرًا مِّن زَوجِهِ وَأَدخِلهُ ٱلجَنَّةَ وَأَعِذهُ مِن عَذَابِ ٱلقَبرِ [وَعَذَابِ ٱلنَّارِ]",
+        "translit": "Allaahummaghfir lahu warhamhu, wa 'aafihi wa'fu 'anhu, wa akrim nuzulahu wa wassi' mudkhalahu, waghsilhu bil-maa-i wats-tsalji wal-barad, wa naqqihi minal-khathaayaa kamaa naqqaitats-tsaubal-abyadha minad-danas, wa abdilhu daaran khairam-min daarihi, wa ahlan khairam-min ahlihi, wa zaujan khairam-min zaujihi, wa adkhilhul-jannata, wa a'idzhu min 'adzaabil-qabri [wa 'adzaabin-naar].",
+        "translation": "Ya Allah, ampunilah dia, sayangilah dia, berilah dia keselamatan, maafkanlah dia, muliakanlah tempat tinggalnya, lapangkanlah tempat masuknya (kuburnya), mandikanlah dia dengan air, salju, dan embun, bersihkanlah dia dari kesalahan-kesalahannya sebagaimana kain putih dibersihkan dari kotoran, gantilah rumahnya dengan rumah yang lebih baik daripada rumahnya, keluarganya dengan keluarga yang lebih baik daripada keluarganya, pasangannya dengan pasangan yang lebih baik daripada pasangannya, masukkanlah dia ke dalam surga, dan lindungilah dia dari azab kubur [dan azab neraka]. [80]"
+      }
+    ],
+    "sourceLines": [
+      "[80] Muslim 2/663."
+    ],
+    "type": "doa",
+    "order": 1
+  },
+  {
+    "id": "jenazah-do-a-untuk-jenazah-dalam-shalat-jenazah-2-59",
+    "category": "jenazah",
+    "categoryLabel": "Shalat Jenazah",
+    "title": "Do'a untuk Jenazah dalam Shalat Jenazah (2)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ ٱغفِر لِحَيِّنَا وَمَيِّتِنَا وَشَاهِدِنَا وَغَآئِبِنَا وَصَغِيرِنَا وَكَبِيرِنَا وَذَكَرِنَا وَأُنثَانَا أَللَّٰهُمَّ مَن أَحيَيتَهُ مِنَّا فَأَحيِهِ عَلَى ٱلإِسلَامِ وَمَن تَوَفَّيتَهُ مِنَّا فَتَوَفَّهُ عَلَى ٱلإِيمَانِ أَللَّٰهُمَّ لَا تَحرِمنَا أَجرَهُ وَلَا تُضِلَّنَا بَعدَهُ",
+        "translit": "Allaahummaghfir lihayyinaa wa mayyitinaa, wa syaahidinaa wa ghaa-ibinaa, wa shaghiirinaa wa kabiirinaa, wa dzakarinaa wa untsaanaa, Allaahumma man ahyaitahu minnaa fa-ahyihi 'alal-islaam, wa man tawaffaitahu minnaa fatawaffahu 'alal-iimaan, Allaahumma laa tahrimnaa ajrahu wa laa tudhillanaa ba'dah.",
+        "translation": "Ya Allah, ampunilah orang yang hidup dan yang mati di antara kami, yang hadir dan yang tidak hadir, yang kecil dan yang besar, yang laki-laki dan yang perempuan di antara kami. Ya Allah, siapa yang Engkau hidupkan di antara kami, hidupkanlah dia di atas Islam, dan siapa yang Engkau wafatkan di antara kami, wafatkanlah dia di atas iman. Ya Allah, janganlah Engkau haramkan kami dari pahalanya dan janganlah Engkau sesatkan kami sepeninggalnya. [81]"
+      }
+    ],
+    "sourceLines": [
+      "[81] Ibnu Majah 1/480, Ahmad 2/368. Lihat juga Al-Albani, Shahih Ibnu Majah 1/251."
+    ],
+    "type": "doa",
+    "order": 2
+  },
+  {
+    "id": "jenazah-do-a-untuk-jenazah-dalam-shalat-jenazah-3-60",
+    "category": "jenazah",
+    "categoryLabel": "Shalat Jenazah",
+    "title": "Do'a untuk Jenazah dalam Shalat Jenazah (3)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ إِنَّ فُلَانَ بنَ فُلَانٍ فِى ذِمَّتِكَ وَحَبلِ جِوَارِكَ فَقِهِ مِن فِتنَةِ ٱلقَبرِ وَعَذَابِ ٱلنَّارِ وَأَنتَ أَهلُ ٱلوَفَآءِ وَالحَقِّ فَاغفِر لَهُ وَارحَمهُ إِنَّكَ أَنتَ ٱلغَفُورُ ٱلرَّحِيمُ",
+        "translit": "Allaahumma inna fulaana bna fulaanin fii dzimmatika wa habli jiwaarik, faqihi min fitnatil-qabri wa 'adzaabin-naar, wa anta ahlul-wafaa-i wal-haqq, faghfir lahu warhamhu, innaka antal-ghafuurur-rahiim.",
+        "translation": "Ya Allah, sesungguhnya [sebutkan nama jenazah] berada dalam jaminan-Mu dan tali perlindungan-Mu, maka jagalah dia dari fitnah kubur dan azab neraka. Engkau Maha Menepati janji dan Maha Benar, maka ampunilah dia dan sayangilah dia, sesungguhnya Engkau Maha Pengampun lagi Maha Penyayang. [82]"
+      }
+    ],
+    "sourceLines": [
+      "[82] Ibnu Majah, Abu Dawud 3/211. Lihat juga Al-Albani, Shahih Ibnu Majah 1/251."
+    ],
+    "type": "doa",
+    "order": 3
+  },
+  {
+    "id": "jenazah-do-a-untuk-jenazah-dalam-shalat-jenazah-4-61",
+    "category": "jenazah",
+    "categoryLabel": "Shalat Jenazah",
+    "title": "Do'a untuk Jenazah dalam Shalat Jenazah (4)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ عَبدُكَ وَابنُ أَمَتِكَ ٱحتَاجَ إِلَىٰ رَحمَتِكَ وَأَنتَ غَنِىٌّ عَن عَذَابِهِ إِن كَانَ مُحسِنًا فَزِد فِى حَسَنَاتِهِ وَإِن كَانَ مُسِيٓئًا فَتَجَاوَز عَنهُ",
+        "translit": "Allaahumma 'abduka wabnu amatika ihtaaja ilaa rahmatik, wa anta ghaniyyun 'an 'adzaabih, in kaana muhsinan fazid fii hasanaatih, wa in kaana musii-an fatajaawaz 'anhu.",
+        "translation": "Ya Allah, hamba-Mu ini, anak dari hamba perempuan-Mu, membutuhkan rahmat-Mu, sedangkan Engkau tidak memerlukan untuk menyiksanya. Jika ia orang yang berbuat baik, maka tambahkanlah kebaikan-kebaikannya, dan jika ia orang yang berbuat buruk, maka maafkanlah dia. [83]"
+      }
+    ],
+    "sourceLines": [
+      "[83] Al-Hakim 1/359 menilainya shahih dan disepakati Adz-Dzahabi. Lihat juga Al-Albani, Ahkamul Jana-iz, hlm. 125."
+    ],
+    "type": "doa",
+    "order": 4
+  },
+  {
+    "id": "jenazah-do-a-untuk-jenazah-anak-anak-dalam-shalat-jenazah-1-62",
+    "category": "jenazah",
+    "categoryLabel": "Shalat Jenazah",
+    "title": "Do'a untuk Jenazah Anak-anak dalam Shalat Jenazah (1)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ أَعِذهُ مِن عَذَابِ ٱلقَبرِ",
+        "translit": "Allaahumma a'idzhu min 'adzaabil-qabr.",
+        "translation": "Ya Allah, lindungilah dia dari azab kubur. [84]"
+      }
+    ],
+    "sourceLines": [
+      "[84] Malik dalam Al-Muwaththa' 1/288; Ibnu Abi Syaibah 3/217; Al-Baihaqi 4/9."
+    ],
+    "type": "doa",
+    "order": 5
+  },
+  {
+    "id": "jenazah-do-a-untuk-jenazah-anak-anak-dalam-shalat-jenazah-2-63",
+    "category": "jenazah",
+    "categoryLabel": "Shalat Jenazah",
+    "title": "Do'a untuk Jenazah Anak-anak dalam Shalat Jenazah (2)",
+    "note": "Dapat pula dibaca:",
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ ٱجعَلهُ فَرَطًا وَذُخرًا لِوَالِدَيهِ وَشَفِيعًا مُجَابًا أَللَّٰهُمَّ ثَقِّل بِهِ مَوَازِينَهُمَا وَأَعظِم بِهِ أُجُورَهُمَا وَأَلحِقهُ بِصَالِحِ ٱلمُؤمِنِينَ وَاجعَلهُ فِى كَفَالَةِ إِبرَاهِيمَ وَقِهِ بِرَحمَتِكَ عَذَابَ ٱلجَحِيمِ وَأَبدِلهُ دَارًا خَيرًا مِن دَارِهِ وَأَهلًا خَيرًا مِن أَهلِهِ أَللَّٰهُمَّ ٱغفِر لِأَسلَافِنَا وَأَفرَاطِنَا وَمَن سَبَقَنَا بِالإِيمَانِ",
+        "translit": "Allaahummaj'alhu farathaw-wa dzukhral-liwaalidaihi wa syafii'am-mujaabaa, Allaahumma tsaqqil bihi mawaaziinahumaa wa a'zhim bihi ujuurahumaa, wa alhiqhu bishaalihil-mu'miniin, waj'alhu fii kafaalati Ibraahiim, wa qihi birahmatika 'adzaabal-jahiim, wa abdilhu daaran khairam-min daarihi, wa ahlan khairam-min ahlih, Allaahummaghfir li-aslaafinaa wa afraathinaa wa man sabaqanaa bil-iimaan.",
+        "translation": "Ya Allah, jadikanlah dia pendahulu dan simpanan pahala bagi kedua orang tuanya, serta pemberi syafaat yang dikabulkan. Ya Allah, beratkanlah timbangan kebaikan kedua orang tuanya dengan sebab (kematian)nya, besarkanlah pahala keduanya, gabungkanlah dia dengan orang-orang mukmin yang saleh, jadikanlah dia dalam pengasuhan Ibrahim, lindungilah dia dengan rahmat-Mu dari azab neraka Jahim, gantilah rumahnya dengan rumah yang lebih baik daripada rumahnya, dan keluarganya dengan keluarga yang lebih baik daripada keluarganya. Ya Allah, ampunilah para pendahulu kami, anak-anak kami yang telah meninggal, dan orang-orang yang mendahului kami dalam keimanan. [85]"
+      }
+    ],
+    "sourceLines": [
+      "[85] Ibnu Qudamah, Al-Mughni 3/416, dan Ad-Duruusul Muhimmah li-Aammatil Ummah, hlm. 15, karya Syaikh Abdul Aziz bin Baz."
+    ],
+    "type": "doa",
+    "order": 6
+  },
+  {
+    "id": "jenazah-do-a-untuk-jenazah-anak-anak-dalam-shalat-jenazah-3-64",
+    "category": "jenazah",
+    "categoryLabel": "Shalat Jenazah",
+    "title": "Do'a untuk Jenazah Anak-anak dalam Shalat Jenazah (3)",
+    "note": null,
+    "parts": [
+      {
+        "arabic": "أَللَّٰهُمَّ ٱجعَلهُ لَنَا فَرَطًا وَسَلَفًا وَأَجرًا",
+        "translit": "Allaahummaj'alhu lanaa farathaw-wa salafaw-wa ajraa.",
+        "translation": "Ya Allah, jadikanlah dia sebagai pendahulu, simpanan, dan pahala bagi kami. [86]"
+      }
+    ],
+    "sourceLines": [
+      "[86] Al-Hasan Al-Bashri biasa membaca Al-Fatihah pada shalat jenazah anak kemudian mengucapkan do'a ini. Al-Bukhari, Kitabul Jana-iz, hlm. 65."
+    ],
+    "type": "doa",
+    "order": 7
+  }
+];
+
+const CATEGORY_LABELS = [
+  {
+    "key": "masjid",
+    "label": "Menuju & di Masjid"
+  },
+  {
+    "key": "gerakan",
+    "label": "Gerakan Shalat"
+  },
+  {
+    "key": "sujud-tilawah",
+    "label": "Sujud Tilawah"
+  },
+  {
+    "key": "salam",
+    "label": "Setelah Salam"
+  },
+  {
+    "key": "istikharah",
+    "label": "Shalat Istikharah"
+  },
+  {
+    "key": "witir",
+    "label": "Shalat Witir"
+  },
+  {
+    "key": "jenazah",
+    "label": "Shalat Jenazah"
+  }
+];
+
+const KEUTAMAAN = {
+  "title": "Keutamaan Dzikir kepada Allah",
+  "segments": [
+    {
+      "type": "arabic",
+      "text": "فَاذْكُرُوْنِيْٓ اَذْكُرْكُمْ وَاشْكُرُوْا لِيْ وَلَا تَكْفُرُوْنِ"
+    },
+    {
+      "type": "text",
+      "text": "Allah ⁧ﷻ⁩ berfirman:"
+    },
+    {
+      "type": "text",
+      "text": "Maka ingatlah kamu kepada-Ku, niscaya Aku ingat (pula) kepadamu, dan bersyukurlah kepada-Ku, dan janganlah kamu mengingkari (nikmat)-Ku."
+    },
+    {
+      "type": "translit",
+      "text": "Fadzkuruunii adzkurkum wasykuruu lii wa laa takfuruun."
+    },
+    {
+      "type": "ref",
+      "text": "QS. Al-Baqarah: 152"
+    },
+    {
+      "type": "arabic",
+      "text": "يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوا اذْكُرُوا اللّٰهَ ذِكْرًا كَثِيْرًا"
+    },
+    {
+      "type": "text",
+      "text": "Wahai orang-orang yang beriman! Ingatlah kepada Allah, dengan mengingat (nama-Nya) sebanyak-banyaknya."
+    },
+    {
+      "type": "translit",
+      "text": "Yaa ayyuhal-ladziina aamanudzkurullaaha dzikran katsiiraa."
+    },
+    {
+      "type": "ref",
+      "text": "QS. Al-Ahzab: 41"
+    },
+    {
+      "type": "arabic",
+      "text": "...وَالذّٰكِرِيْنَ اللّٰهَ كَثِيْرًا وَّالذّٰكِرٰتِ اَعَدَّ اللّٰهُ لَهُمْ مَّغْفِرَةً وَّاَجْرًا عَظِيْمًا"
+    },
+    {
+      "type": "text",
+      "text": "...dan laki-laki serta perempuan yang banyak menyebut (nama) Allah, Allah telah menyediakan untuk mereka ampunan dan pahala yang besar."
+    },
+    {
+      "type": "translit",
+      "text": "Wadz-dzaakiriinallaaha katsiiraw wadz-dzaakiraati a'addallaahu lahum maghfiratan wa ajran 'azhiimaa."
+    },
+    {
+      "type": "ref",
+      "text": "QS. Al-Ahzab: 35"
+    },
+    {
+      "type": "arabic",
+      "text": "وَاذْكُرْ رَّبَّكَ فِيْ نَفْسِكَ تَضَرُّعًا وَّخِيْفَةً وَّدُوْنَ الْجَهْرِ مِنَ الْقَوْلِ بِالْغُدُوِّ وَالْاٰصَالِ وَلَا تَكُنْ مِّنَ الْغٰفِلِيْنَ"
+    },
+    {
+      "type": "text",
+      "text": "Dan ingatlah Rabb-mu dalam hatimu dengan merendahkan diri dan rasa takut, dengan tidak mengeraskan suara, pada waktu pagi dan petang, dan janganlah kamu termasuk orang-orang yang lalai."
+    },
+    {
+      "type": "translit",
+      "text": "Wadzkur rabbaka fii nafsika tadharru'aw wa khiifataw wa duunal-jahri minal-qauli bil-guduwwi wal-aashaali wa laa takum minal-ghaafiliin."
+    },
+    {
+      "type": "ref",
+      "text": "QS. Al-A'raf: 205"
+    },
+    {
+      "type": "text",
+      "text": "Rasulullah ⁧ﷺ⁩ bersabda:"
+    },
+    {
+      "type": "arabic",
+      "text": "مَثَلُ الَّذِيْ يَذْكُرُ رَبَّهُ وَالَّذِيْ لاَ يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ"
+    },
+    {
+      "type": "arabic",
+      "text": "مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِيْ لاَ يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ"
+    },
+    {
+      "type": "text",
+      "text": "Perumpamaan orang yang mengingat Allah dengan orang yang tidak mengingat-Nya adalah seperti orang yang hidup dengan orang yang mati.\" [1]"
+    },
+    {
+      "type": "text",
+      "text": "Rasulullah ⁧ﷺ⁩ juga bersabda:"
+    },
+    {
+      "type": "arabic",
+      "text": "مَثَلُ الْبَيْتِ الَّذِي يُذْكَرُ الله َفِيْهِ وَ الْبَيْتِ الَّذِي لَا يُذْكَرُ الله فِيْهِ مَثَلُ الْحَيِّ وَالْمَيِّتِ"
+    },
+    {
+      "type": "text",
+      "text": "Perumpamaan rumah yang digunakan untuk zikir kepada Allah dengan rumah yang tidak digunakan untuknya, laksana orang hidup dengan yang mati\". [2]"
+    },
+    {
+      "type": "arabic",
+      "text": "أَلاَ أُنَبِّئُكُمْ بِخَيْرِ أَعْمَالِكُمْ، وَأَزْكَاهَا عِنْدَ مَلِيْكِكُمْ، وَأَرْفَعِهَا فيِ دَرَجَاتِكُمْ، وَخَيْرٍ لَكُمْ مِنْ إِنْفَاقِ الذَّهَبِ وَالْوَرَقِ، وَخَيْرٍ لَكُمْ مِنْ أَنْ تَلْقَوا عَدُوَّكُمْ فَتَضْرِبُوا أَعْنَاقَهُمْ وَيَضْرِبُوا أَعْنَاقَكُمْ؟ قَالُوا بَلَى. قَالَ: ذِكْرُ اللهِ تَعَالَى."
+    },
+    {
+      "type": "text",
+      "text": "Maukah aku kabarkan kepada kalian amalan kalian yang terbaik, yang paling suci di sisi Rabb kalian, yang paling mengangkat derajat kalian, dan lebih baik bagi kalian daripada menginfakkan emas dan perak, atau (lebih baik) daripada bertemu musuh kalian lalu kalian menebas leher mereka dan mereka menebas leher kalian?\" Para sahabat menjawab, \"Tentu, beritahukanlah kepada kami.\" Beliau bersabda, \"Dzikir kepada Allah ⁧ﷻ⁩.\" [3]"
+    },
+    {
+      "type": "text",
+      "text": "Allah ⁧ﷻ⁩ Yang Maha Tinggi berfirman (Dalam hadits Qudsi):"
+    },
+    {
+      "type": "arabic",
+      "text": "أَنَا عِنْدَ ظَنِّ عَبْدِي بِي، وَأَنَا مَعَهُ إِذَا ذَكَرَنِي فَإِنْ ذَكَرَنِي فِي نَفْسِهِ ذَكَرْتُهُ فِي نَفْسِي، وَإِنْ ذَكَرَنِي فِي مَلاَءٍ ذَكَرْتُهُ فِي مَلاَءٍ خَيْرٍ مِنْهُمْ، وَإِنْ تَقَرَّبَ إِلَيَّ شِبْراً تَقَرَّبْتُ إِلَيْهِ ذِرَاعاً وَإِنْ تَقَرَّبَ إِلَيَّ ذِرَاعاً تَقَرَّبْتُ إِلَيْهِ بَاعاً وَإِنْ أَتَانِي يَمْشِي أَتَيْتُهُ هَرْوَلَةً."
+    },
+    {
+      "type": "text",
+      "text": "Aku sesuai dengan prasangka hamba-Ku kepada-Ku, dan Aku bersamanya ketika ia mengingat-Ku. Jika ia mengingat-Ku dalam dirinya, Aku pun mengingatnya dalam diri-Ku. Jika ia mengingat-Ku di tengah suatu kaum, Aku mengingatnya di tengah kaum yang lebih baik daripada mereka. Jika ia mendekat kepada-Ku sejengkal, Aku mendekat kepadanya sehasta. Jika ia mendekat kepada-Ku sehasta, Aku mendekat kepadanya sedepa. Dan jika ia mendatangi-Ku dengan berjalan, Aku mendatanginya dengan berlari.\" [4]"
+    },
+    {
+      "type": "arabic",
+      "text": "وَعَنْ عَبْدِ اللهِ بْنِ بُسْرٍ رَضِيَ اللهُ عَنْهُ أَنَّ رَجُلاً قَالَ: يَا رَسُوْلَ اللهِ إِنَّ شَرَاِئعَ الإِسْلاَمِ قَدْ كَثُرَتْ عَلَيَّ فَأَخْبِرْنِي بِشَيْءٍ أَتَشَبَّثُ بِهِ. قَالَ: لاَ يَزَالُ لِسَانُكَ رَطْباً مِنْ ذِكْرِ اللهِ"
+    },
+    {
+      "type": "text",
+      "text": "Dari Abdullah bin Busr radhiyallahu 'anhu: Seseorang berkata kepada Nabi ⁧ﷺ⁩, \"Wahai Rasulullah, sesungguhnya syariat-syariat Islam telah banyak bagiku, maka beritahukanlah kepadaku sesuatu yang bisa aku pegang teguh.\" Beliau bersabda, \"Hendaklah lisanmu senantiasa basah dengan berdzikir kepada Allah.\" [5]"
+    },
+    {
+      "type": "arabic",
+      "text": "مَنْ قَرَأَ حَرْفاً مِنْ كِتَابِ اللهِ فَلَهُ بِهِ حَسَنَةٌ، وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا، لاَ أَقُوْلُ لَكَ ((آلـم)) حَرْفٌ وَلَكِنْ أَلِفٌ حَرْفٌ وَلاَمٌ حَرْفٌ وَمِيْمٌ حَرْفٌ"
+    },
+    {
+      "type": "text",
+      "text": "Barangsiapa membaca satu huruf dari Kitabullah (Al-Qur'an), maka baginya satu kebaikan, dan satu kebaikan itu dilipatgandakan menjadi sepuluh kebaikan yang semisalnya. Aku tidak mengatakan Alif Laam Miim itu satu huruf, akan tetapi Alif satu huruf, Laam satu huruf, dan Miim satu huruf.\" [6]"
+    },
+    {
+      "type": "arabic",
+      "text": "عَنْ عُقْبَةَ بْنِ عَامِرٍ رَضِيَ اللهُ عَنْهُ قَالَ: خَرَجَ رَسُوْلُ الله ⁧ﷺ⁩ وَنَحْنُ فِي الصُّفَّةِ فَقَالَ: أَيـُّكُمْ يُحِبُّ أَنْ يَغْدُوَ كُلَّ يَوْمٍ إِلَى بُطْحَانَ أَوْ إِلَى الْعَقِيْقِ فَيَأْتِي مِنْهُ بِنَاقَتَيْنِ كَوْمَاوَيْنِ فِي غَيْرِ إِثْمٍ وَلاَ قَطِيْعَةِ رَحِمٍ؟ فَقُلْنَا: يَا رَسُوْلَ اللهِ نُحِبُّ ذَلِكَ. قَالَ: أَفَلاَ يَغْدُو أَحَدُكُمْ إِلىَ الْمَسْجِدِ فَيُعَلِّم، أَوْ يَقْرَأَ آيَتَيْنِ مِنْ كِتَابِ اللهِ عَزَّ وَجَلَّ خَيْرٌ لَهُ مِنْ نَاقَتَيْنِ، وَثَلاَثٌ خَيْرٌ لَهُ مِنْ ثَلاَثٍ، وَأَرْبَعٌ خَيْرٌ لَهُ مِنْ أَرْبَعٍ وَمِنْ أَعْدَادِهِنَّ مِنَ اْلإِبِلِ."
+    },
+    {
+      "type": "text",
+      "text": "'Uqbah bin 'Amir radhiyallahu 'anhu meriwayatkan bahwa Rasulullah ⁧ﷺ⁩ keluar menemui kami ketika kami berada di Shuffah, lalu beliau bersabda, \"Siapakah di antara kalian yang suka pergi setiap pagi ke Buthhan atau al-'Aqiq (nama dua lembah di Madinah), lalu kembali dengan membawa dua ekor unta betina yang besar punuknya, tanpa berbuat dosa dan tanpa memutus tali silaturahmi?\" Kami menjawab, \"Wahai Rasulullah, kami semua menyukai hal itu.\" Beliau bersabda, \"Tidakkah salah seorang dari kalian pergi ke masjid lalu mempelajari atau membaca dua ayat dari Kitabullah, itu lebih baik baginya daripada dua ekor unta; tiga ayat lebih baik daripada tiga ekor unta; empat ayat lebih baik daripada empat ekor unta; dan begitu seterusnya, sejumlah unta yang semisalnya.\" [7]"
+    },
+    {
+      "type": "text",
+      "text": "Rasulullah ⁧ﷺ⁩ bersabda:"
+    },
+    {
+      "type": "arabic",
+      "text": "مَنْ قَعَدَ مَقْعَداً لَمْ يَذْكُرِ اللهَ فِيْهِ كَانَـتْ عَلَيْهِ مِنَ اللهِ تِرَةٌ، وَمَنِ اضْطَجَــــعَ مَضْجَـعاً لَمْ يَذْكُرِ اللهَ فِيْهِ كَانَتْ عَلَيْهِ مِنَ اللهِ تِرَةٌ."
+    },
+    {
+      "type": "text",
+      "text": "Barangsiapa duduk di suatu majelis namun tidak berdzikir kepada Allah di dalamnya, maka ia mendapatkan kerugian dari Allah. Dan barangsiapa berbaring (bersantai) di suatu tempat namun tidak berdzikir kepada Allah di dalamnya, maka ia mendapatkan kerugian dari Allah.\" [8]"
+    },
+    {
+      "type": "arabic",
+      "text": "مَا جَلَسَ قَوْمٌ مَجْلِساً لَمْ يَذْكُرُوا اللهَ فِيْهِ، وَلَمْ يُصَلُّوا عَلَى نَبِيِّهِمْ إِلاَّ كَانَ عَلَيْهِمْ تِرَةٌ فَإِنْ شَاءَ عَذَّبَهُمْ وَإِنْ شَاءَ غَفَرَ لَهُمْ."
+    },
+    {
+      "type": "text",
+      "text": "Tidaklah suatu kaum duduk di suatu majelis, lalu mereka tidak berdzikir kepada Allah dan tidak bershalawat kepada Nabi mereka, kecuali hal itu menjadi kerugian atas mereka. Jika Allah berkehendak, Dia akan mengazab mereka, dan jika Dia berkehendak, Dia akan mengampuni mereka.\" [9]"
+    },
+    {
+      "type": "arabic",
+      "text": "مَا مِنْ قَوْمٍ يَقُوْمُوْنَ مِنْ مَجْلِسٍ لاَ يَذْكُرُوْنَ اللهَ فِيْهِ إِلاَّ قَامُوا عَنْ مِثْلِ جِيْفَةِ حِمَارٍ وَكَانَ لَهُمْ حَسْرَةٌ"
+    },
+    {
+      "type": "text",
+      "text": "Demikian pula, beliau bersabda, \"Tidaklah suatu kaum berdiri meninggalkan suatu majelis yang di dalamnya mereka tidak berdzikir kepada Allah, kecuali mereka bagaikan berdiri dari bangkai keledai, dan hal itu menjadi penyesalan bagi mereka.\" [10]"
+    }
+  ],
+  "sourceLines": [
+    "[1] Al-Bukhari bersama Fathul Bari 11/208.",
+    "[2] Muslim 1/539.",
+    "[3] At-Tirmidzi 5/459 dan Ibnu Majah 2/1245. Lihat Shahih Ibnu Majah 2/316 dan Shahih At-Tirmidzi 3/139.",
+    "[4] Al-Bukhari 8/171 dan Muslim 4/2061; lafal ini diriwayatkan oleh Al-Bukhari.",
+    "[5] At-Tirmidzi 5/458 dan Ibnu Majah 2/1246. Lihat Shahih At-Tirmidzi 3/139 dan Shahih Ibnu Majah 2/317.",
+    "[6] At-Tirmidzi 5/175. Lihat Shahih At-Tirmidzi 3/9 dan Shahihul Jaami'ish Shaghir 5/340.",
+    "[7] Muslim 1/553.",
+    "[8] Abu Dawud 4/264 dan lainnya. Lihat Shahihul Jaami' 5/342.",
+    "[9] At-Tirmidzi. Lihat Shahih At-Tirmidzi 3/140.",
+    "[10] Abu Dawud 4/264 dan Ahmad 2/389. Lihat Shahihul Jaami' 5/176."
+  ]
+};
+
+const DOA_COUNT = 63;
+
+const ICONS = {
+  masjid: Building2,
+  gerakan: RotateCw,
+  "sujud-tilawah": ScrollText,
+  salam: Sparkles,
+  istikharah: Compass,
+  witir: Moon,
+  jenazah: Flower2,
+};
+
+const ACCENTS = {
+  masjid: { accent: "#0E4B3A", soft: "#DCEBE3" },
+  gerakan: { accent: "#9C4221", soft: "#F0DACB" },
+  "sujud-tilawah": { accent: "#6B4A9A", soft: "#E6DEF3" },
+  salam: { accent: "#8A6D1D", soft: "#F3ECC9" },
+  istikharah: { accent: "#4B3F86", soft: "#E3DFF3" },
+  witir: { accent: "#1F3A5F", soft: "#DCE4EE" },
+  jenazah: { accent: "#4B5D52", soft: "#E3E8E1" },
+};
+
+const CATEGORIES = CATEGORY_LABELS.map((c) => ({
+  ...c,
+  icon: ICONS[c.key],
+  accent: ACCENTS[c.key].accent,
+  soft: ACCENTS[c.key].soft,
+  gradFrom: ACCENTS[c.key].soft,
+  gradTo: "#F6EFE0",
+}));
+
+const BOOKS = [
+  { key: "shalat", label: "Shalat", icon: Building2, accent: "#0E4B3A", soft: "#DCEBE3", available: true, desc: DOA_COUNT + " bacaan seputar shalat" },
+  { key: "pagi-petang", label: "Pagi & Petang", icon: Sparkles, accent: "#8A6D1D", soft: "#F3ECC9", available: false, desc: "Segera hadir" },
+  { key: "harian", label: "Harian", icon: Compass, accent: "#4B3F86", soft: "#E3DFF3", available: false, desc: "Segera hadir" },
+];
+
+const INK = "#241F18";
+
+function Ornament({ color, flip }) {
+  return (
+    <svg width="34" height="34" viewBox="0 0 34 34" style={{ color, transform: flip ? "scaleX(-1)" : "none" }} className="opacity-70">
+      <path d="M2 2 H14 M2 2 V14" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+      <circle cx="2" cy="2" r="2.4" fill="currentColor" />
+      <path d="M9 9 L17 9 L9 17 Z" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.6" />
+    </svg>
+  );
+}
+
+export default function DoaDzikirApp() {
+  const [activeTab, setActiveTab] = useState("beranda"); // beranda | kategori | favorit
+  const [kategoriLevel, setKategoriLevel] = useState("books"); // books | submenu | doalist
+  const [activeCategory, setActiveCategory] = useState(CATEGORIES[0].key);
+  const [selectedId, setSelectedId] = useState(null);
+  const [navList, setNavList] = useState([]); // ids for swipe prev/next context
+  const [favorites, setFavorites] = useState([]);
+  const [globalQuery, setGlobalQuery] = useState("");
+  const [subQuery, setSubQuery] = useState("");
+  const [loaded, setLoaded] = useState(false);
+  const touchRef = React.useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("doa-favorites");
+      if (raw) setFavorites(JSON.parse(raw));
+    } catch (e) {
+      // no favorites saved yet
+    } finally {
+      setLoaded(true);
+    }
+  }, []);
+
+  const persistFavorites = (next) => {
+    setFavorites(next);
+    try {
+      localStorage.setItem("doa-favorites", JSON.stringify(next));
+    } catch (e) {
+      console.error("Gagal menyimpan favorit", e);
+    }
+  };
+
+  const toggleFavorite = (id) => {
+    const next = favorites.includes(id) ? favorites.filter((f) => f !== id) : [...favorites, id];
+    persistFavorites(next);
+  };
+
+  const theme = CATEGORIES.find((c) => c.key === activeCategory) || CATEGORIES[0];
+
+  const categoryCounts = useMemo(() => {
+    const map = {};
+    CATEGORIES.forEach((c) => {
+      map[c.key] = DOA_DATA.filter((d) => d.category === c.key).length;
+    });
+    return map;
+  }, []);
+
+  const globalResults = useMemo(() => {
+    const q = globalQuery.trim().toLowerCase();
+    if (!q) return [];
+    return DOA_DATA.filter((d) => {
+      const inTitle = d.title.toLowerCase().includes(q);
+      const inParts = (d.parts || []).some((p) => p.translation.toLowerCase().includes(q));
+      const inContent = (d.content || []).some((c) => c.toLowerCase().includes(q));
+      return inTitle || inParts || inContent;
+    }).sort((a, b) => (a.category === b.category ? a.order - b.order : 0));
+  }, [globalQuery]);
+
+  const visibleDoa = useMemo(() => {
+    let list = DOA_DATA.filter((d) => d.category === activeCategory);
+    if (subQuery.trim()) {
+      const q = subQuery.toLowerCase();
+      list = list.filter((d) => {
+        const inTitle = d.title.toLowerCase().includes(q);
+        const inParts = (d.parts || []).some((p) => p.translation.toLowerCase().includes(q));
+        const inContent = (d.content || []).some((c) => c.toLowerCase().includes(q));
+        return inTitle || inParts || inContent;
+      });
+    }
+    return [...list].sort((a, b) => a.order - b.order);
+  }, [activeCategory, subQuery]);
+
+  const favoriteDoa = useMemo(
+    () => DOA_DATA.filter((d) => favorites.includes(d.id)),
+    [favorites]
+  );
+
+  const selected = DOA_DATA.find((d) => d.id === selectedId);
+  const selectedTheme = selected ? CATEGORIES.find((c) => c.key === selected.category) : theme;
+
+  const goTab = (tab) => {
+    setActiveTab(tab);
+    setSelectedId(null);
+  };
+
+  const openSubmenu = (key) => {
+    setActiveCategory(key);
+    setKategoriLevel("doalist");
+    setSubQuery("");
+  };
+
+  const openDetail = (id, list) => {
+    setNavList(list.map((d) => d.id));
+    setSelectedId(id);
+  };
+
+  const goSwipe = (dir) => {
+    if (!navList.length || !selectedId) return;
+    const idx = navList.indexOf(selectedId);
+    if (idx === -1) return;
+    const nextIdx = idx + dir;
+    if (nextIdx < 0 || nextIdx >= navList.length) return;
+    setSelectedId(navList[nextIdx]);
+  };
+
+  const onTouchStart = (e) => {
+    const t = e.touches[0];
+    touchRef.current = { x: t.clientX, y: t.clientY };
+  };
+  const onTouchEnd = (e) => {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchRef.current.x;
+    const dy = t.clientY - touchRef.current.y;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      goSwipe(dx < 0 ? 1 : -1);
+    }
+  };
+
+  const bgGrad = selected
+    ? `linear-gradient(180deg, ${selectedTheme.gradFrom} 0%, ${selectedTheme.gradTo} 45%)`
+    : activeTab === "kategori" && kategoriLevel !== "books"
+    ? `linear-gradient(180deg, ${theme.gradFrom} 0%, ${theme.gradTo} 45%)`
+    : `linear-gradient(180deg, #DCEBE3 0%, #F6EFE0 45%)`;
+
+  const currentNavIdx = navList.indexOf(selectedId);
+  const hasPrev = currentNavIdx > 0;
+  const hasNext = currentNavIdx !== -1 && currentNavIdx < navList.length - 1;
+
+  return (
+    <div
+      className="min-h-screen w-full flex justify-center"
+      style={{ background: bgGrad, transition: "background 500ms ease", fontFamily: "'Plus Jakarta Sans', sans-serif", color: INK }}
+    >
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        .font-arabic { font-family: 'Amiri', serif; }
+        .font-display { font-family: 'Cormorant Garamond', serif; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+      `}</style>
+
+      <div className="w-full max-w-md md:max-w-3xl min-h-screen flex flex-col transition-[max-width] duration-300">
+        <div className="flex-1 flex flex-col pb-20">
+
+          {!selected && activeTab === "beranda" && (
+            <div className="px-5 pt-10 pb-8 flex-1">
+              <div className="flex items-center gap-2 mb-1">
+                <BookOpen size={18} style={{ color: "#0E4B3A" }} />
+                <span className="text-xs tracking-[0.2em] uppercase font-medium" style={{ color: "#0E4B3A" }}>
+                  Perpustakaan Do'a
+                </span>
+              </div>
+              <h1 className="font-display text-3xl font-semibold leading-tight" style={{ color: INK }}>
+                Kumpulan Do'a & Dzikir dari Al-Qur'an dan Hadis
+              </h1>
+
+              <div className="rounded-3xl p-6 bg-white/85 mt-6 md:max-w-xl md:mx-auto" style={{ border: "1px solid #DCEBE3" }}>
+                <h2 className="font-display text-2xl font-semibold text-center mb-5" style={{ color: "#0E4B3A" }}>
+                  {KEUTAMAAN.title}
+                </h2>
+                <div className="flex flex-col gap-3">
+                  {KEUTAMAAN.segments.map((s, i) => {
+                    if (s.type === "arabic") {
+                      return (
+                        <p key={i} dir="rtl" lang="ar" className="font-arabic text-2xl leading-loose text-center mt-2">
+                          {s.text}
+                        </p>
+                      );
+                    }
+                    if (s.type === "translit") {
+                      return <p key={i} className="text-sm italic text-center opacity-70">{s.text}</p>;
+                    }
+                    if (s.type === "ref") {
+                      return (
+                        <p key={i} className="text-xs font-semibold text-center mb-1" style={{ color: "#0E4B3A" }}>
+                          {s.text}
+                        </p>
+                      );
+                    }
+                    return <p key={i} className="text-[15px] leading-relaxed">{s.text}</p>;
+                  })}
+                </div>
+                {KEUTAMAAN.sourceLines.length > 0 && (
+                  <div className="mt-6 pt-4" style={{ borderTop: "1px solid #DCEBE3" }}>
+                    <p className="text-xs font-semibold uppercase tracking-wide opacity-50 mb-2">Rujukan</p>
+                    <div className="flex flex-col gap-1">
+                      {KEUTAMAAN.sourceLines.map((l, i) => (
+                        <p key={i} className="text-xs opacity-60 leading-relaxed">{l}</p>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {!selected && activeTab === "kategori" && kategoriLevel === "books" && (
+            <div className="px-5 pt-10 pb-8 flex-1">
+              <div className="flex items-center gap-2 mb-1">
+                <LayoutGrid size={18} style={{ color: "#0E4B3A" }} />
+                <span className="text-xs tracking-[0.2em] uppercase font-medium" style={{ color: "#0E4B3A" }}>Kategori</span>
+              </div>
+              <h1 className="font-display text-3xl font-semibold" style={{ color: INK }}>Pilih Kategori</h1>
+              <p className="text-sm mt-1 mb-4 opacity-70">Kumpulan do'a dikelompokkan per tema ibadah</p>
+
+              <div className="flex items-center gap-2 rounded-full px-4 py-2.5 bg-white/70 mb-4" style={{ border: "1px solid #DCEBE3" }}>
+                <Search size={16} className="opacity-50" />
+                <input
+                  value={globalQuery}
+                  onChange={(e) => setGlobalQuery(e.target.value)}
+                  placeholder="Cari dari semua do'a..."
+                  className="bg-transparent outline-none text-sm w-full placeholder:opacity-50"
+                />
+              </div>
+
+              {globalQuery.trim() ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {globalResults.length === 0 && (
+                    <p className="text-sm opacity-60 mt-4 text-center col-span-2">Tidak ada do'a yang cocok dengan pencarian.</p>
+                  )}
+                  {globalResults.map((d) => {
+                    const dTheme = CATEGORIES.find((c) => c.key === d.category);
+                    return (
+                      <button
+                        key={d.id}
+                        onClick={() => openDetail(d.id, globalResults)}
+                        className="text-left rounded-2xl p-4 bg-white/80 hover:bg-white transition-colors"
+                        style={{ borderLeft: `3px solid ${dTheme.accent}` }}
+                      >
+                        <p className="text-[10px] font-semibold uppercase tracking-wide mb-1" style={{ color: dTheme.accent }}>{dTheme.label}</p>
+                        <p className="text-sm font-semibold" style={{ color: INK }}>{d.title}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                  {BOOKS.map((b) => {
+                    const Icon = b.icon;
+                    return (
+                      <button
+                        key={b.key}
+                        onClick={() => { if (b.available) { setKategoriLevel("submenu"); } }}
+                        disabled={!b.available}
+                        className="rounded-2xl p-4 text-left flex flex-col gap-3"
+                        style={{
+                          backgroundColor: b.available ? "rgba(255,255,255,0.85)" : "rgba(255,255,255,0.4)",
+                          border: `1px solid ${b.soft}`,
+                          opacity: b.available ? 1 : 0.55,
+                          cursor: b.available ? "pointer" : "not-allowed",
+                        }}
+                      >
+                        <span className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: b.soft, color: b.accent }}>
+                          <Icon size={18} />
+                        </span>
+                        <div>
+                          <p className="text-sm font-semibold" style={{ color: INK }}>{b.label}</p>
+                          <p className="text-xs opacity-60 mt-0.5">{b.desc}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {!globalQuery.trim() && <p className="text-xs opacity-40 text-center mt-8">Kategori baru akan ditambahkan secara berkala</p>}
+            </div>
+          )}
+
+          {!selected && activeTab === "kategori" && kategoriLevel === "submenu" && (
+            <div className="px-5 pt-8 pb-8 flex-1">
+              <button onClick={() => setKategoriLevel("books")} className="flex items-center gap-1.5 text-sm font-medium mb-4 opacity-70 hover:opacity-100">
+                <ArrowLeft size={16} />
+                Pilih Kategori
+              </button>
+              <div className="flex items-center gap-2 mb-1">
+                <BookOpen size={18} style={{ color: "#0E4B3A" }} />
+                <span className="text-xs tracking-[0.2em] uppercase font-medium" style={{ color: "#0E4B3A" }}>Shalat</span>
+              </div>
+              <h1 className="font-display text-3xl font-semibold" style={{ color: INK }}>Sub-Kategori</h1>
+              <p className="text-sm mt-1 mb-4 opacity-70">{DOA_COUNT} bacaan dari Al-Qur'an dan Hadits</p>
+
+              <div className="flex items-center gap-2 rounded-full px-4 py-2.5 bg-white/70 mb-4" style={{ border: "1px solid #DCEBE3" }}>
+                <Search size={16} className="opacity-50" />
+                <input
+                  value={globalQuery}
+                  onChange={(e) => setGlobalQuery(e.target.value)}
+                  placeholder="Cari dari semua do'a..."
+                  className="bg-transparent outline-none text-sm w-full placeholder:opacity-50"
+                />
+              </div>
+
+              {globalQuery.trim() ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {globalResults.length === 0 && (
+                    <p className="text-sm opacity-60 mt-4 text-center col-span-2">Tidak ada do'a yang cocok dengan pencarian.</p>
+                  )}
+                  {globalResults.map((d) => {
+                    const dTheme = CATEGORIES.find((c) => c.key === d.category);
+                    return (
+                      <button
+                        key={d.id}
+                        onClick={() => openDetail(d.id, globalResults)}
+                        className="text-left rounded-2xl p-4 bg-white/80 hover:bg-white transition-colors"
+                        style={{ borderLeft: `3px solid ${dTheme.accent}` }}
+                      >
+                        <p className="text-[10px] font-semibold uppercase tracking-wide mb-1" style={{ color: dTheme.accent }}>{dTheme.label}</p>
+                        <p className="text-sm font-semibold" style={{ color: INK }}>{d.title}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                  {CATEGORIES.map((c) => {
+                    const Icon = c.icon;
+                    return (
+                      <button
+                        key={c.key}
+                        onClick={() => openSubmenu(c.key)}
+                        className="rounded-2xl p-4 text-left flex flex-col gap-3 bg-white/85"
+                        style={{ border: `1px solid ${c.soft}` }}
+                      >
+                        <span className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: c.soft, color: c.accent }}>
+                          <Icon size={18} />
+                        </span>
+                        <div>
+                          <p className="text-sm font-semibold" style={{ color: INK }}>{c.label}</p>
+                          <p className="text-xs opacity-60 mt-0.5">{categoryCounts[c.key]} bacaan</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+
+          {!selected && activeTab === "kategori" && kategoriLevel === "doalist" && (
+            <>
+              <div className="px-5 pt-8 pb-4">
+                <button onClick={() => setKategoriLevel("submenu")} className="flex items-center gap-1.5 text-sm font-medium mb-4 opacity-70 hover:opacity-100">
+                  <ArrowLeft size={16} />
+                  Sub-Kategori
+                </button>
+                <div className="flex items-center gap-2 mb-1">
+                  <theme.icon size={18} style={{ color: theme.accent }} />
+                  <span className="text-xs tracking-[0.2em] uppercase font-medium" style={{ color: theme.accent }}>Shalat</span>
+                </div>
+                <h1 className="font-display text-3xl font-semibold" style={{ color: INK }}>{theme.label}</h1>
+                <p className="text-sm mt-1 opacity-70">{categoryCounts[activeCategory]} bacaan</p>
+              </div>
+
+              <div className="px-5 mb-4 mt-3">
+                <div className="flex items-center gap-2 rounded-full px-4 py-2.5 bg-white/70" style={{ border: `1px solid ${theme.soft}` }}>
+                  <Search size={16} className="opacity-50" />
+                  <input
+                    value={subQuery}
+                    onChange={(e) => setSubQuery(e.target.value)}
+                    placeholder={`Cari di ${theme.label}...`}
+                    className="bg-transparent outline-none text-sm w-full placeholder:opacity-50"
+                  />
+                </div>
+              </div>
+
+              <div className="px-5 pb-6 flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 content-start">
+                {loaded && visibleDoa.length === 0 && (
+                  <p className="text-sm opacity-60 mt-6 text-center col-span-2">Tidak ada doa yang cocok dengan pencarian.</p>
+                )}
+                {visibleDoa.map((d) => {
+                  const dTheme = CATEGORIES.find((c) => c.key === d.category);
+                  const isFav = favorites.includes(d.id);
+                  const isInfo = d.type === "info";
+                  return (
+                    <button
+                      key={d.id}
+                      onClick={() => openDetail(d.id, visibleDoa)}
+                      className="text-left rounded-2xl p-4 bg-white/80 hover:bg-white transition-colors relative"
+                      style={{ borderLeft: `3px solid ${dTheme.accent}` }}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className="text-[10px] font-semibold w-5 h-5 rounded-full flex items-center justify-center shrink-0"
+                              style={{ backgroundColor: dTheme.soft, color: dTheme.accent }}
+                            >
+                              {d.order}
+                            </span>
+                            <p className="text-sm font-semibold" style={{ color: INK }}>{d.title}</p>
+                          </div>
+                          {isInfo ? (
+                            <p className="text-xs mt-1.5 opacity-70 line-clamp-2">{d.content[0]}</p>
+                          ) : (
+                            <p dir="rtl" lang="ar" className="font-arabic text-lg mt-1 truncate opacity-80">
+                              {d.parts[0]?.arabic}
+                            </p>
+                          )}
+                        </div>
+                        {isInfo ? (
+                          <ChevronRight size={16} className="mt-1 shrink-0 opacity-40" />
+                        ) : (
+                          <Heart
+                            size={16}
+                            className="mt-1 shrink-0"
+                            style={{ color: dTheme.accent }}
+                            fill={isFav ? dTheme.accent : "none"}
+                            onClick={(e) => { e.stopPropagation(); toggleFavorite(d.id); }}
+                          />
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
+
+          {!selected && activeTab === "favorit" && (
+            <div className="px-5 pt-10 pb-8 flex-1 flex flex-col">
+              <div className="flex items-center gap-2 mb-1">
+                <Heart size={18} style={{ color: "#0E4B3A" }} />
+                <span className="text-xs tracking-[0.2em] uppercase font-medium" style={{ color: "#0E4B3A" }}>Favorit</span>
+              </div>
+              <h1 className="font-display text-3xl font-semibold mb-6" style={{ color: INK }}>Do'a Favorit Saya</h1>
+
+              {loaded && favoriteDoa.length === 0 && (
+                <p className="text-sm opacity-60 mt-6 text-center">
+                  Belum ada do'a yang ditandai favorit. Ketuk ikon hati pada daftar do'a untuk menyimpannya di sini.
+                </p>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {favoriteDoa.map((d) => {
+                  const dTheme = CATEGORIES.find((c) => c.key === d.category);
+                  return (
+                    <button
+                      key={d.id}
+                      onClick={() => openDetail(d.id, favoriteDoa)}
+                      className="text-left rounded-2xl p-4 bg-white/80 hover:bg-white transition-colors"
+                      style={{ borderLeft: `3px solid ${dTheme.accent}` }}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-[10px] font-semibold uppercase tracking-wide mb-1" style={{ color: dTheme.accent }}>{dTheme.label}</p>
+                          <p className="text-sm font-semibold" style={{ color: INK }}>{d.title}</p>
+                          <p dir="rtl" lang="ar" className="font-arabic text-lg mt-1 truncate opacity-80">{d.parts[0]?.arabic}</p>
+                        </div>
+                        <Heart size={16} className="mt-1 shrink-0" style={{ color: dTheme.accent }} fill={dTheme.accent}
+                          onClick={(e) => { e.stopPropagation(); toggleFavorite(d.id); }} />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {selected && (
+            <div
+              className="flex-1 flex flex-col px-5 pt-8 pb-10"
+              onTouchStart={onTouchStart}
+              onTouchEnd={onTouchEnd}
+            >
+              <div className="flex items-center justify-between mb-6">
+                <button onClick={() => setSelectedId(null)} className="flex items-center gap-1.5 text-sm font-medium opacity-70 hover:opacity-100">
+                  <ArrowLeft size={16} />
+                  Kembali
+                </button>
+                {navList.length > 1 && (
+                  <div className="flex items-center gap-3">
+                    <button onClick={() => goSwipe(-1)} disabled={!hasPrev} style={{ opacity: hasPrev ? 1 : 0.3 }}>
+                      <ChevronLeft size={20} />
+                    </button>
+                    <span className="text-xs opacity-50">{currentNavIdx + 1}/{navList.length}</span>
+                    <button onClick={() => goSwipe(1)} disabled={!hasNext} style={{ opacity: hasNext ? 1 : 0.3 }}>
+                      <ChevronRight size={20} />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="rounded-3xl p-6 bg-white/85 flex-1 flex flex-col md:max-w-xl md:mx-auto md:w-full" style={{ border: `1px solid ${selectedTheme.soft}` }}>
+                <div className="flex items-center justify-between mb-4">
+                  <Ornament color={selectedTheme.accent} />
+                  <Ornament color={selectedTheme.accent} flip />
+                </div>
+
+                <p className="text-xs tracking-[0.2em] uppercase text-center mb-2" style={{ color: selectedTheme.accent }}>
+                  {selectedTheme.label}
+                </p>
+                <h2 className="font-display text-2xl font-semibold text-center mb-2">{selected.title}</h2>
+                {selected.note && <p className="text-sm text-center italic opacity-60 mb-6">{selected.note}</p>}
+                {!selected.note && <div className="mb-6" />}
+
+                {selected.type === "info" ? (
+                  <div className="flex-1 flex flex-col gap-3">
+                    {selected.title.startsWith("Tata Cara") ? (
+                      <ol className="flex flex-col gap-3">
+                        {selected.content.map((c, i) => (
+                          <li key={i} className="flex gap-3 text-[15px] leading-relaxed">
+                            <span
+                              className="text-[11px] font-semibold w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5"
+                              style={{ backgroundColor: selectedTheme.soft, color: selectedTheme.accent }}
+                            >
+                              {i + 1}
+                            </span>
+                            <span>{c}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    ) : (
+                      selected.content.map((c, i) => (
+                        <p key={i} className="text-[15px] leading-relaxed">{c}</p>
+                      ))
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex-1 flex flex-col gap-6">
+                    {selected.parts.map((p, i) => (
+                      <div key={i}>
+                        {selected.parts.length > 1 && (
+                          <p className="text-[11px] font-semibold text-center mb-3 opacity-50">BACAAN {i + 1}</p>
+                        )}
+                        <p dir="rtl" lang="ar" className="font-arabic text-3xl leading-loose text-center mb-4" style={{ color: INK }}>
+                          {p.arabic}
+                        </p>
+                        <p className="text-sm italic text-center opacity-70 mb-3 leading-relaxed">{p.translit}</p>
+                        <div className="h-px w-16 mx-auto mb-3" style={{ backgroundColor: selectedTheme.accent }} />
+                        <p className="text-[15px] text-center leading-relaxed whitespace-pre-line">{p.translation}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="mt-6 pt-4 gap-3" style={{ borderTop: selected.sourceLines && selected.sourceLines.length ? `1px solid ${selectedTheme.soft}` : "none" }}>
+                  {selected.sourceLines && selected.sourceLines.length > 0 && (
+                    <div className="flex flex-col gap-1 mb-3">
+                      <p className="text-xs font-semibold uppercase tracking-wide opacity-40 mb-1">Rujukan</p>
+                      {selected.sourceLines.map((l, i) => (
+                        <p key={i} className="text-xs opacity-60 leading-relaxed">{l}</p>
+                      ))}
+                    </div>
+                  )}
+                  {selected.type !== "info" && (
+                    <button
+                      onClick={() => toggleFavorite(selected.id)}
+                      className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full"
+                      style={{
+                        backgroundColor: favorites.includes(selected.id) ? selectedTheme.accent : "transparent",
+                        color: favorites.includes(selected.id) ? "#fff" : selectedTheme.accent,
+                        border: `1px solid ${selectedTheme.accent}`,
+                      }}
+                    >
+                      <Heart size={12} fill={favorites.includes(selected.id) ? "#fff" : "none"} />
+                      {favorites.includes(selected.id) ? "Favorit" : "Tandai favorit"}
+                    </button>
+                  )}
+                </div>
+                {navList.length > 1 && (
+                  <p className="text-[11px] text-center opacity-30 mt-4">Geser kiri/kanan untuk lihat do'a lain</p>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {!selected && (
+          <div className="fixed bottom-0 left-0 right-0 flex justify-center">
+            <div className="w-full max-w-md md:max-w-3xl bg-white/95 flex items-center justify-around py-2.5" style={{ borderTop: "1px solid #E5DFCB" }}>
+              {[
+                { key: "beranda", label: "Beranda", icon: Home },
+                { key: "kategori", label: "Kategori", icon: LayoutGrid },
+                { key: "favorit", label: "Favorit", icon: Heart },
+              ].map((t) => {
+                const Icon = t.icon;
+                const active = activeTab === t.key;
+                return (
+                  <button
+                    key={t.key}
+                    onClick={() => goTab(t.key)}
+                    className="flex flex-col items-center gap-1 px-4 py-1"
+                  >
+                    <Icon size={20} color={active ? "#0E4B3A" : "#8A8674"} fill={t.key === "favorit" && active ? "#0E4B3A" : "none"} />
+                    <span className="text-[11px] font-medium" style={{ color: active ? "#0E4B3A" : "#8A8674" }}>{t.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<DoaDzikirApp />);
+
+</script>
+
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script>
+  (function () {
+    try {
+      var code = document.getElementById("app-source").textContent;
+      var result = Babel.transform(code, {
+        presets: [["react", { runtime: "classic" }]],
+        sourceType: "module",
+        filename: "app.jsx",
+      });
+      var blob = new Blob([result.code], { type: "text/javascript" });
+      var url = URL.createObjectURL(blob);
+      import(/* webpackIgnore: true */ url).catch(function (err) {
+        showBootError(err && err.stack ? err.stack : String(err));
+      });
+    } catch (err) {
+      showBootError(err && err.stack ? err.stack : String(err));
+    }
+  })();
+</script>
+</body>
+</html>
